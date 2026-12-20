@@ -1,0 +1,41 @@
+@prefix amc:  <https://example.org/amc#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# 8장: 기준 사례를 손으로 등록한 A-Box (개체와 사실)
+# 10장부터는 이 내용을 DB에서 자동으로 만든다 (nsai/kg.py).
+
+amc:customer_C-001 a amc:VIPCustomer ;
+    rdfs:label "A기업"@ko ;
+    amc:overdueDays 120 .
+
+amc:customer_C-002 a amc:Customer ;
+    rdfs:label "B상사"@ko ;
+    amc:overdueDays 0 .
+
+amc:product_P-01 a amc:Product ;
+    rdfs:label "제어 모듈"@ko ;
+    amc:safetyStock 300 .
+
+amc:inventory_P-01 a amc:Inventory ;
+    amc:forProduct amc:product_P-01 ;
+    amc:onHand 1500 ;
+    amc:qualityStatus "PASSED" .
+
+amc:order_O-17 a amc:Order ;
+    amc:orderedBy amc:customer_C-001 ;
+    amc:forProduct amc:product_P-01 ;
+    amc:quantity 1000 ;
+    amc:splitAllowed false .
+
+amc:order_O-12 a amc:Order ;
+    amc:orderedBy amc:customer_C-002 ;
+    amc:forProduct amc:product_P-01 ;
+    amc:quantity 300 .
+
+amc:allocation_O-12_0 a amc:Allocation ;
+    amc:allocatedTo amc:order_O-12 ;
+    amc:forProduct amc:product_P-01 ;
+    amc:quantity 300 .
+
+# O-17에 대한 승인(amc:Approval)은 등록하지 않는다 — 기준 사례: 승인 정보 없음

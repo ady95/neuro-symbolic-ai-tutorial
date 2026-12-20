@@ -1,0 +1,59 @@
+@prefix amc:  <https://example.org/amc#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# AI Manufacturing Corp. 주문 온톨로지 — T-Box(개념과 관계)
+# 8장 시점의 0.1 판 사본. 최신판은 ontology/amc.ttl (10장에서 0.2로 확장)
+# 초판: 고객·제품·주문·재고·승인. 장이 진행되며 계약·설비·검사로 확장한다.
+
+<https://example.org/amc> a owl:Ontology ;
+    rdfs:label "AI Manufacturing Corp. 주문 온톨로지"@ko ;
+    owl:versionInfo "0.1" .
+
+### 클래스
+
+amc:Party        a owl:Class ; rdfs:label "거래 당사자"@ko .
+amc:Customer     a owl:Class ; rdfs:subClassOf amc:Party ;
+    rdfs:label "고객"@ko ;
+    rdfs:comment "제품을 주문하고 대금을 지급할 책임이 있는 법인."@ko .
+amc:VIPCustomer  a owl:Class ; rdfs:subClassOf amc:Customer ;
+    rdfs:label "VIP 고객"@ko ;
+    rdfs:comment "연체 예외 승인을 요청할 수 있는 고객 등급."@ko .
+amc:Site         a owl:Class ; rdfs:label "배송처"@ko .
+amc:Product      a owl:Class ; rdfs:label "제품"@ko .
+amc:Order        a owl:Class ; rdfs:label "주문"@ko .
+amc:Inventory    a owl:Class ; rdfs:label "재고"@ko ;
+    rdfs:comment "특정 제품의 물리 재고. 가용량은 할당·안전 재고를 뺀 파생값이다."@ko .
+amc:Allocation   a owl:Class ; rdfs:label "재고 할당"@ko .
+amc:Approval     a owl:Class ; rdfs:label "승인"@ko .
+
+### 객체 속성(관계)
+
+amc:orderedBy    a owl:ObjectProperty ; rdfs:label "주문자"@ko ;
+    rdfs:domain amc:Order ; rdfs:range amc:Customer .
+amc:shipsTo      a owl:ObjectProperty ; rdfs:label "배송처"@ko ;
+    rdfs:domain amc:Order ; rdfs:range amc:Site .
+amc:forProduct   a owl:ObjectProperty ; rdfs:label "대상 제품"@ko ;
+    rdfs:range amc:Product .
+amc:allocatedTo  a owl:ObjectProperty ; rdfs:label "할당 주문"@ko ;
+    rdfs:domain amc:Allocation ; rdfs:range amc:Order .
+amc:approvalFor  a owl:ObjectProperty ; rdfs:label "승인 대상 주문"@ko ;
+    rdfs:domain amc:Approval ; rdfs:range amc:Order .
+
+### 데이터 속성
+
+amc:quantity       a owl:DatatypeProperty ; rdfs:label "수량"@ko ; rdfs:range xsd:integer .
+amc:onHand         a owl:DatatypeProperty ; rdfs:label "물리 재고"@ko ;
+    rdfs:domain amc:Inventory ; rdfs:range xsd:integer .
+amc:safetyStock    a owl:DatatypeProperty ; rdfs:label "안전 재고"@ko ;
+    rdfs:domain amc:Product ; rdfs:range xsd:integer .
+amc:splitAllowed   a owl:DatatypeProperty ; rdfs:label "분할 출고 허용"@ko ;
+    rdfs:domain amc:Order ; rdfs:range xsd:boolean .
+amc:overdueDays    a owl:DatatypeProperty ; rdfs:label "연체일"@ko ;
+    rdfs:domain amc:Customer ; rdfs:range xsd:integer .
+amc:approvalStatus a owl:DatatypeProperty ; rdfs:label "승인 상태"@ko ;
+    rdfs:domain amc:Approval ; rdfs:range xsd:string .
+amc:qualityStatus  a owl:DatatypeProperty ; rdfs:label "품질 검사 결과"@ko ;
+    rdfs:domain amc:Inventory ; rdfs:range xsd:string .
