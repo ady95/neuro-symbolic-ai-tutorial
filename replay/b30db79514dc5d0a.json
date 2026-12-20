@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "상담 문장에서 아래 정보만 뽑아 JSON으로만 답하세요. 문장에 없으면 null.\n상담일은 2026-02-10입니다. '작년'·'올해' 같은 표현은 상담일 기준으로 바꾸세요.\n\n{\"acquired_on\": \"YYYY-MM-DD 또는 null\", \"amount\": 부가세 제외 금액(원 단위 정수) 또는 null,\n \"use\": \"BUSINESS(업무 전용)|MIXED(업무·개인 겸용)|PERSONAL(개인 용도) 또는 null\"}\n  "
+    },
+    {
+      "role": "user",
+      "content": "작년 12월 20일에 업무용으로 노트북을 450만 원에 샀습니다. 주말에는 가끔 집에서 영화도 봅니다. 한 번에 비용 처리되나요?"
+    }
+  ],
+  "content": "{\"acquired_on\":\"2025-12-20\",\"amount\":null,\"use\":\"MIXED\"}"
+}

@@ -1,0 +1,43 @@
+@prefix tax:  <https://example.org/tax#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# 세무 상담 지식 (32장) — 실습용 가상 규칙이며 실제 세법과 다르다.
+# 상담에서 다루는 정보는 출처로 구분한다: 고객 진술 / 확인 사실(증빙) / 적용 시점 / 전문가 검토
+
+tax:Statement     a owl:Class ; rdfs:label "고객 진술"@ko .
+tax:VerifiedFact  a owl:Class ; rdfs:label "확인 사실"@ko ; rdfs:comment "증빙 문서로 확인된 값"@ko .
+tax:RuleVersion   a owl:Class ; rdfs:label "규칙 버전"@ko .
+tax:Slot          a owl:Class ; rdfs:label "필수 정보"@ko .
+tax:ReviewTrigger a owl:Class ; rdfs:label "전문가 검토 조건"@ko .
+
+tax:validFrom a owl:DatatypeProperty ; rdfs:label "시행일"@ko ; rdfs:range xsd:date .
+tax:validTo   a owl:DatatypeProperty ; rdfs:label "종료일"@ko ; rdfs:range xsd:date .
+tax:limit     a owl:DatatypeProperty ; rdfs:label "즉시 비용 처리 한도(원)"@ko ; rdfs:range xsd:integer .
+tax:question  a owl:DatatypeProperty ; rdfs:label "추가 질문"@ko .
+tax:requiresEvidence a owl:DatatypeProperty ; rdfs:label "증빙 필요"@ko ; rdfs:range xsd:boolean .
+tax:onSlot    a owl:ObjectProperty ; rdfs:label "대상 정보"@ko .
+tax:whenValue a owl:DatatypeProperty ; rdfs:label "해당 값"@ko .
+tax:reason    a owl:DatatypeProperty ; rdfs:label "검토 사유"@ko .
+
+# 규칙: 업무용 장비 취득가가 한도 이하이면 취득 연도에 전액 비용 처리, 넘으면 5년 분할 (가상)
+# 적용 시점 = 취득일(증빙상 인도일)이 속한 규칙 버전
+tax:TR-2025 a tax:RuleVersion ; rdfs:label "업무용 장비 비용 처리 규칙 2025"@ko ;
+    tax:validFrom "2025-01-01"^^xsd:date ; tax:validTo "2025-12-31"^^xsd:date ;
+    tax:limit 3000000 .
+tax:TR-2026 a tax:RuleVersion ; rdfs:label "업무용 장비 비용 처리 규칙 2026 (한도 상향)"@ko ;
+    tax:validFrom "2026-01-01"^^xsd:date ; tax:validTo "2026-12-31"^^xsd:date ;
+    tax:limit 5000000 .
+
+tax:acquired_on a tax:Slot ; rdfs:label "취득일"@ko ; tax:requiresEvidence true ;
+    tax:question "장비를 받은 날짜(인도일)가 언제인가요? 영수증이나 거래명세서의 날짜를 알려 주세요." .
+tax:amount a tax:Slot ; rdfs:label "취득가"@ko ; rdfs:comment "부가세 제외 금액(원)"@ko ; tax:requiresEvidence true ;
+    tax:question "장비 구입 금액은 얼마인가요? (부가세 제외 금액)" .
+tax:use a tax:Slot ; rdfs:label "사용 용도"@ko ; tax:requiresEvidence false ;
+    tax:question "이 장비를 업무에만 사용하시나요, 개인 용도로도 사용하시나요?" .
+
+tax:review_mixed a tax:ReviewTrigger ; tax:onSlot tax:use ; tax:whenValue "MIXED" ;
+    tax:reason "업무·개인 겸용 장비는 사용 비율 판단이 필요해 세무 전문가 검토 대상" .
+tax:review_no_rule a tax:ReviewTrigger ; tax:onSlot tax:acquired_on ; tax:whenValue "OUT_OF_RANGE" ;
+    tax:reason "취득일에 해당하는 규칙 버전이 등록되어 있지 않음" .
