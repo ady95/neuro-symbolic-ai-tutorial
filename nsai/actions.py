@@ -85,8 +85,10 @@ def request_conditions(con, order_id: str, actor: str) -> list[Condition]:
     }[f.approval]
     return [
         has_permission(con, actor, "REQUEST_APPROVAL"),
-        Condition("승인 필요", f.overdue_days >= OVERDUE_LIMIT_DAYS,
-                  f"연체 {f.overdue_days}일 (기준 {OVERDUE_LIMIT_DAYS}일)"),
+        Condition("승인 필요",
+                  f.overdue_days is not None and f.overdue_days >= OVERDUE_LIMIT_DAYS,
+                  f"연체 {f.overdue_days}일 (기준 {OVERDUE_LIMIT_DAYS}일)" if f.overdue_days is not None
+                  else "연체 정보 없음 — 먼저 여신 확인"),
         Condition("예외 대상 등급", f.customer_grade == EXCEPTION_GRADE, f"고객 등급 {f.customer_grade}"),
         Condition("승인 상태", *state_msg),
     ]

@@ -73,6 +73,8 @@ def check_stock(f: OrderFacts) -> Finding:
 def check_overdue(f: OrderFacts) -> Finding:
     facts = {"overdue_days": f.overdue_days, "grade": f.customer_grade,
              "approval": f.approval.value}
+    if f.overdue_days is None:   # 기록이 없다 ≠ 연체가 없다 (14장)
+        return Finding("R2-연체", Verdict.HOLD, "연체 정보 없음 — 연체 여부 미확인", facts)
     if f.overdue_days < OVERDUE_LIMIT_DAYS:
         return Finding("R2-연체", Verdict.ALLOW,
                        f"연체 {f.overdue_days}일 < {OVERDUE_LIMIT_DAYS}일", facts)
@@ -109,7 +111,9 @@ def next_actions_for(f: OrderFacts, findings: list[Finding]) -> list[str]:
     if stock.verdict is Verdict.HOLD:
         acts.append(f"추가 생산 {stock.facts['shortage']}개의 설비·시간·품질 검사 일정 확인")
     if overdue.verdict is Verdict.HOLD:
-        if f.approval is ApprovalState.LOOKUP_FAILED:
+        if f.overdue_days is None:
+            acts.append("여신 담당에게 연체 기록 확인 요청 — 확인 전에는 승인 요청을 만들지 않음")
+        elif f.approval is ApprovalState.LOOKUP_FAILED:
             acts.append("승인 기록 재조회 — 기록 없음이 확인될 때까지 승인 요청을 만들지 않음")
         elif f.approval is ApprovalState.NOT_FOUND:
             acts.append(f"{EXCEPTION_APPROVER}에게 연체 예외 승인 요청 생성 (권한 확인 후)")

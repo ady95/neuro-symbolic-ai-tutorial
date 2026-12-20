@@ -35,7 +35,7 @@ class OrderFacts:
     allocated_to_others: int
     safety_stock: int
     stock_quality: str
-    overdue_days: int
+    overdue_days: int | None   # None = 연체 기록 없음(모름). 0으로 채우지 않는다 (14장)
     approval: ApprovalState
     checked_at: str
 
@@ -88,7 +88,7 @@ def load_order_facts(con: sqlite3.Connection, order_id: str) -> OrderFacts:
         allocated_to_others=allocated,
         safety_stock=o["safety_stock"],
         stock_quality=o["quality"],
-        overdue_days=overdue["overdue_days"] if overdue else 0,
+        overdue_days=overdue["overdue_days"] if overdue else None,
         approval=lookup_approval(con, order_id),
         checked_at=o["checked_at"],
     )
