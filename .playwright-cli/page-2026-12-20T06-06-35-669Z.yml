@@ -1,0 +1,72 @@
+- generic [active] [ref=e1]:
+  - heading "주문 O-17 HOLD" [level=1] [ref=e2]:
+    - text: 주문 O-17
+    - generic [ref=e3]: HOLD
+  - generic [ref=e4]:
+    - text: 수량 1000 · 분할 출고 허용 False · 주문 상태 RECEIVED · 정책 shipment-policy/2026-12-01 · 사용자
+    - combobox [ref=e6]:
+      - option "김영업 (영업 담당)"
+      - option "박본부장 (영업본부장)" [selected]
+      - option "이물류 (물류)"
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - heading "연결된 객체 (온톨로지 관계 2단계)" [level=2] [ref=e9]
+      - list [ref=e10]:
+        - listitem [ref=e11]: ← 승인 대상 주문 · 승인 AP-001 승인 상태=REQUESTED
+        - listitem [ref=e12]:
+          - text: → 대상 제품 · 제품 P-01 산업용 제어 모듈 (제어 모듈) 안전 재고=300
+          - list [ref=e13]:
+            - listitem [ref=e14]: ← 생산 가능 제품 · 생산설비 EQ-01 1라인 조립기 시간당 생산량=50 설비 상태=MAINTENANCE 사용 가능 시각=2026-12-20 18:00:00
+            - listitem [ref=e15]: ← 대상 제품 · 재고 P-01 물리 재고=1500 품질 검사 결과=PASSED
+            - listitem [ref=e16]: ← 대상 제품 · 주문 O-12 수량=300 분할 출고 허용=True 주문 상태=ALLOCATED
+            - listitem [ref=e17]: ← 대상 제품 · 공급 계약 CT-2026-A 유효 시작일=2026-01-01 유효 종료일=2026-12-31
+            - listitem [ref=e18]: ← 대상 제품 · 재고 할당 allocation_O-12_0 수량=300
+        - listitem [ref=e19]: → 주문자 · VIP 고객 C-001 A기업 (A사, 주식회사 에이) 연체일=120
+        - listitem [ref=e20]: → 배송처 · 배송처 S-01 A기업 평택공장 (평택공장)
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - heading "판단 근거" [level=2] [ref=e23]
+        - table [ref=e24]:
+          - rowgroup [ref=e25]:
+            - row [ref=e26]:
+              - cell "HOLD" [ref=e27]
+              - cell "R1-재고" [ref=e29]
+              - cell "가용 900개, 100개 부족 — 분할 출고 불가" [ref=e30]
+            - row [ref=e31]:
+              - cell "HOLD" [ref=e32]
+              - cell "R2-연체" [ref=e34]
+              - cell "연체 120일 ≥ 90일, 승인 요청 후 대기 중" [ref=e35]
+            - row [ref=e36]:
+              - cell "ALLOW" [ref=e37]
+              - cell "R3-품질" [ref=e39]
+              - cell "출고 대상 재고 품질 검사 합격" [ref=e40]
+        - heading "다음 조치" [level=2] [ref=e41]
+        - list [ref=e42]:
+          - listitem [ref=e43]: 추가 생산 100개의 설비·시간·품질 검사 일정 확인
+          - listitem [ref=e44]: 기존 승인 요청 결과 대기 (중복 요청 금지)
+      - generic [ref=e45]:
+        - heading "가능한 행동" [level=2] [ref=e46]
+        - table [ref=e47]:
+          - rowgroup [ref=e48]:
+            - row [ref=e49]:
+              - cell [ref=e50]:
+                - button "연체 예외 승인 요청" [disabled] [ref=e52]
+              - cell "박본부장(SALES_HEAD)에게 REQUEST_APPROVAL 권한 없음; 이미 요청되어 결과 대기 중 (중복 요청 금지)" [ref=e53]
+            - row [ref=e54]:
+              - cell [ref=e55]:
+                - button "연체 예외 승인" [ref=e57] [cursor=pointer]
+              - cell [ref=e58]
+            - row [ref=e59]:
+              - cell [ref=e60]:
+                - button "출고" [disabled] [ref=e62]
+              - cell "박본부장(SALES_HEAD)에게 SHIP 권한 없음; HOLD (R1-재고 HOLD, R2-연체 HOLD)" [ref=e63]
+      - generic [ref=e64]:
+        - heading "실행 기록" [level=2] [ref=e65]
+        - table [ref=e66]:
+          - rowgroup [ref=e67]:
+            - row [ref=e68]:
+              - cell "#1" [ref=e69]
+              - cell "U-KIM" [ref=e70]
+              - cell "연체 예외 승인 요청" [ref=e71]
+              - cell "DONE" [ref=e72]
+              - cell "AP-001 생성" [ref=e73]

@@ -42,10 +42,12 @@ def allowed_numbers(d: Decision) -> set[int]:
     return nums
 
 
-def verify_explanation(d: Decision, text: str) -> Check:
+def verify_explanation(d: Decision, text: str, extra: str = "") -> Check:
+    """extra: 판정 외에 설명에 써도 되는 사실(실행한 행동 결과 등)의 원문."""
     problems = []
     body = _POLICY.sub("", text)
-    unknown = sorted({int(n.replace(",", "")) for n in _NUM.findall(body)} - allowed_numbers(d))
+    allowed = allowed_numbers(d) | {int(n.replace(",", "")) for n in _NUM.findall(extra)}
+    unknown = sorted({int(n.replace(",", "")) for n in _NUM.findall(body)} - allowed)
     if unknown:
         problems.append(f"판정 결과에 없는 숫자: {unknown}")
     for v, words in VERDICT_WORDS.items():

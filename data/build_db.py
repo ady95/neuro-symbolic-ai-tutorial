@@ -73,6 +73,25 @@ CREATE TABLE receivable (                -- 채권(연체)
     customer_id   TEXT PRIMARY KEY REFERENCES customer,
     overdue_days  INTEGER NOT NULL
 );
+CREATE TABLE app_user (                 -- 시스템 사용자 (30장)
+    user_id       TEXT PRIMARY KEY,
+    name          TEXT NOT NULL,
+    role          TEXT NOT NULL
+);
+CREATE TABLE role_permission (
+    role          TEXT NOT NULL,
+    permission    TEXT NOT NULL          -- 'VIEW' | 'REQUEST_APPROVAL' | 'APPROVE' | 'SHIP'
+);
+CREATE TABLE action_log (                -- 행동 실행 기록 (감사·중복 방지)
+    log_id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    at            TEXT NOT NULL,
+    actor         TEXT NOT NULL,
+    action        TEXT NOT NULL,
+    order_id      TEXT NOT NULL,
+    idempotency_key TEXT,
+    outcome       TEXT NOT NULL,         -- 'DONE' | 'BLOCKED' | 'DUPLICATE'
+    detail        TEXT NOT NULL
+);
 CREATE TABLE approval (                  -- 연체 예외 승인 기록
     approval_id   TEXT PRIMARY KEY,
     order_id      TEXT NOT NULL REFERENCES sales_order,
@@ -120,6 +139,17 @@ ROWS = {
         ("C-001", 120),
         ("C-002", 0),
     ],
+    "app_user": [
+        ("U-KIM", "김영업", "SALES_REP"),
+        ("U-PARK", "박본부장", "SALES_HEAD"),
+        ("U-LEE", "이물류", "LOGISTICS"),
+    ],
+    "role_permission": [
+        ("SALES_REP", "VIEW"), ("SALES_REP", "REQUEST_APPROVAL"),
+        ("SALES_HEAD", "VIEW"), ("SALES_HEAD", "APPROVE"),
+        ("LOGISTICS", "VIEW"), ("LOGISTICS", "SHIP"),
+    ],
+    "action_log": [],
     "approval": [],   # 기준 사례: O-17에 대한 승인 기록 없음
 }
 
