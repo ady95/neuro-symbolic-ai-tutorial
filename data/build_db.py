@@ -22,6 +22,32 @@ CREATE TABLE product (
     name          TEXT NOT NULL,
     safety_stock  INTEGER NOT NULL       -- 출고 뒤 남겨야 하는 최소 수량
 );
+CREATE TABLE site (                      -- 배송처(고객의 사업장)
+    site_id       TEXT PRIMARY KEY,
+    customer_id   TEXT NOT NULL REFERENCES customer,
+    name          TEXT NOT NULL
+);
+CREATE TABLE alias (                     -- 다른 표기(CRM·ERP에서 수집)
+    entity_type   TEXT NOT NULL,         -- 'customer' | 'product' | 'site'
+    entity_id     TEXT NOT NULL,
+    alias         TEXT NOT NULL,
+    source        TEXT NOT NULL
+);
+CREATE TABLE contract (                  -- 공급 계약
+    contract_id   TEXT PRIMARY KEY,
+    customer_id   TEXT NOT NULL REFERENCES customer,
+    product_id    TEXT NOT NULL REFERENCES product,
+    valid_from    TEXT NOT NULL,
+    valid_to      TEXT NOT NULL
+);
+CREATE TABLE equipment (                 -- 생산설비
+    equipment_id  TEXT PRIMARY KEY,
+    name          TEXT NOT NULL,
+    product_id    TEXT NOT NULL REFERENCES product,   -- 생산 가능 제품
+    units_per_hour INTEGER NOT NULL,
+    status        TEXT NOT NULL,         -- 'RUNNING' | 'MAINTENANCE'
+    available_from TEXT NOT NULL         -- 정비 종료 등으로 사용 가능해지는 시각
+);
 CREATE TABLE inventory (
     product_id    TEXT PRIMARY KEY REFERENCES product,
     on_hand       INTEGER NOT NULL,      -- 물리 재고
@@ -31,7 +57,7 @@ CREATE TABLE inventory (
 CREATE TABLE sales_order (
     order_id      TEXT PRIMARY KEY,
     customer_id   TEXT NOT NULL REFERENCES customer,   -- 주문자
-    ship_to       TEXT NOT NULL,                       -- 배송처
+    ship_to       TEXT NOT NULL REFERENCES site,       -- 배송처
     product_id    TEXT NOT NULL REFERENCES product,
     quantity      INTEGER NOT NULL,
     split_allowed INTEGER NOT NULL,      -- 0: 분할 출고 불가
@@ -61,6 +87,22 @@ ROWS = {
         ("C-001", "A기업", "VIP"),
         ("C-002", "B상사", "STANDARD"),
     ],
+    "site": [
+        ("S-01", "C-001", "A기업 평택공장"),
+        ("S-02", "C-002", "B상사 본사"),
+    ],
+    "alias": [
+        ("customer", "C-001", "A사", "CRM"),
+        ("customer", "C-001", "주식회사 에이", "CRM"),
+        ("product", "P-01", "제어 모듈", "ERP"),
+        ("site", "S-01", "평택공장", "ERP"),
+    ],
+    "contract": [
+        ("CT-2026-A", "C-001", "P-01", "2026-01-01", "2026-12-31"),
+    ],
+    "equipment": [
+        ("EQ-01", "1라인 조립기", "P-01", 50, "MAINTENANCE", "2026-12-20T18:00:00"),
+    ],
     "product": [
         ("P-01", "산업용 제어 모듈", 300),
     ],
@@ -68,8 +110,8 @@ ROWS = {
         ("P-01", 1500, "PASSED", "2026-12-20T09:00:00"),
     ],
     "sales_order": [
-        ("O-17", "C-001", "A기업 평택공장", "P-01", 1000, 0, "2026-12-21", "RECEIVED"),
-        ("O-12", "C-002", "B상사 본사", "P-01", 300, 1, "2026-12-22", "ALLOCATED"),
+        ("O-17", "C-001", "S-01", "P-01", 1000, 0, "2026-12-21", "RECEIVED"),
+        ("O-12", "C-002", "S-02", "P-01", 300, 1, "2026-12-22", "ALLOCATED"),
     ],
     "allocation": [
         ("O-12", "P-01", 300),
