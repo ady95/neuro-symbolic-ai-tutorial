@@ -1,0 +1,56 @@
+@prefix amc: <https://example.org/amc#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+amc:CustomerShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:message "고객의 연체일은 0 이상의 정수 하나가 있어야 합니다" ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:name "연체일" ;
+            sh:path amc:overdueDays ] ;
+    sh:targetClass amc:Customer .
+
+amc:OrderShape a sh:NodeShape ;
+    sh:property [ sh:class amc:Customer ;
+            sh:maxCount 1 ;
+            sh:message "주문자는 고객 한 곳이어야 합니다" ;
+            sh:minCount 1 ;
+            sh:name "주문자" ;
+            sh:path amc:orderedBy ],
+        [ sh:datatype xsd:integer ;
+            sh:message "주문 수량은 0보다 커야 합니다" ;
+            sh:minCount 1 ;
+            sh:minExclusive 0 ;
+            sh:name "주문 수량" ;
+            sh:path amc:quantity ] ;
+    sh:targetClass amc:Order .
+
+amc:OverdueApprovalShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "연체 {?days}일 ≥ 90일 — 연체 예외 승인 완료 기록 없음" ;
+            sh:prefixes amc:ShapesPrefixes ;
+            sh:select """
+            SELECT $this ?days WHERE {
+              $this amc:orderedBy ?c .
+              ?c amc:overdueDays ?days .
+              FILTER (?days >= 90)
+              FILTER NOT EXISTS {
+                ?a amc:approvalFor $this ; amc:approvalStatus "APPROVED" .
+              }
+            }
+        """ ] ;
+    sh:targetClass amc:Order .
+
+amc:PaymentShape a sh:NodeShape ;
+    sh:property [ sh:in ( "NONE" "NOTICED" "CONFIRMED" ) ;
+            sh:maxCount 1 ;
+            sh:path amc:paymentStatus ] ;
+    sh:targetClass amc:Order .
+
+amc:ShapesPrefixes sh:declare [ sh:namespace "https://example.org/amc#"^^xsd:anyURI ;
+            sh:prefix "amc" ] .
+

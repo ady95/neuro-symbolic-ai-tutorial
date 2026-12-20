@@ -1,0 +1,5 @@
+{"proposal": "P1", "title": "주문에 입금 상태(입금 예정·완료) 추가", "verification": "READY", "decision": "APPROVE", "approver": "물류팀장", "date": "2026-12-20", "applied": true, "source": "출고업무매뉴얼", "quote": "입금 예정 통보는 입금 완료로 보지 않는다."}
+{"proposal": "P2", "title": "가용 재고를 재고의 속성으로 저장", "verification": "REJECT", "decision": "NONE", "approver": null, "date": null, "applied": false, "source": "출고업무매뉴얼", "quote": "가용 재고는 물리 재고에서 다른 주문에 할당된 수량과 안전 재고를 뺀 수량이다."}
+{"proposal": "P3", "title": "구매자를 고객과 다른 개념으로 분리", "verification": "REJECT", "decision": "NONE", "approver": null, "date": null, "applied": false, "source": "CT-2026-A_공급계약서", "quote": "구매자: A기업"}
+{"proposal": "P4", "title": "장기 연체 = 180일 이상이면 신규 주문 제한", "verification": "REJECT", "decision": "NONE", "approver": null, "date": null, "applied": false, "source": "여신관리규정", "quote": "장기간 연체가 계속되는 거래처에 대하여는 신규 주문 접수를 제한할 수 있다."}
+{"proposal": "P5", "title": "거래처 모회사 관계 추가", "verification": "NEEDS_DECISION", "decision": "DEFER", "approver": "여신관리팀장", "date": "2026-12-20", "applied": false, "source": null, "quote": null}
