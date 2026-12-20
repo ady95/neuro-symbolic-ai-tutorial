@@ -5,3 +5,6 @@ pyshacl>=0.40
 owlready2>=0.51
 pydantic>=2.14
 pytest
+# 35장 선택 실습
+numpy
+scikit-learn
