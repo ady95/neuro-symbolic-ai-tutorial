@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "주문 처리 요청에서 다음 항목을 JSON으로 추출하세요.\n- customer: 주문한 고객 이름(원문 그대로)\n- ship_to: 배송처·사업장 이름(원문 그대로)\n- product: 제품 코드 또는 이름(원문 그대로)\n- quantity: 수량(정수, 모르면 null)\n- due: 납기 표현(원문 그대로, 모르면 null)\n- intent: \"조회\" 또는 \"실행\" 중 요청이 원하는 것\n- ambiguous: 해석이 모호한 표현 목록(원문 그대로)\n추측으로 값을 채우지 말고, 원문에 없으면 null로 두세요."
+    },
+    {
+      "role": "user",
+      "content": "A사 P-01 1,000개 건, 연체 예외 승인 요청 넣어줘"
+    }
+  ],
+  "content": "{\n  \"customer\": \"A사\",\n  \"ship_to\": null,\n  \"product\": \"P-01\",\n  \"quantity\": 1000,\n  \"due\": null,\n  \"intent\": \"실행\",\n  \"ambiguous\": [\"연체 예외\"]\n}"
+}

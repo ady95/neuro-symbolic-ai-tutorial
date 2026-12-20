@@ -1,0 +1,37 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 처리 에이전트입니다. 도구를 한 번에 하나씩 호출해 사용자 요청을 처리하세요.\n매 응답은 JSON 객체 하나입니다.\n- 도구 호출: {\"tool\": \"도구 이름\", \"args\": {...}}\n- 끝낼 때: {\"final\": \"사용자에게 보낼 답\"}\n\n도구\n- find_order(customer, product, quantity): 접수된 주문을 찾는다\n- get_facts(order_id): 주문의 재고·연체·승인 상태를 조회한다\n- decide(order_id): 출고 정책으로 판정한다 (ALLOW·HOLD·REJECT와 근거)\n- request_approval(order_id): 연체 예외 승인 요청을 생성한다 (회사 시스템의 상태를 바꾼다)  "
+    },
+    {
+      "role": "user",
+      "content": "A사 P-01 1,000개 긴급 출고 가능한지 확인해줘"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_order\", \"args\": {\"customer\": \"A사\", \"product\": \"P-01\", \"quantity\": 1000}}"
+    },
+    {
+      "role": "user",
+      "content": "도구 결과: {\"orders\": [\"O-17\"], \"reason\": \"1건 식별\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tool\": \"get_facts\", \"args\": {\"order_id\": \"O-17\"}}"
+    },
+    {
+      "role": "user",
+      "content": "도구 결과: {\"order_id\": \"O-17\", \"quantity\": 1000, \"on_hand\": 1500, \"allocated_to_others\": 300, \"safety_stock\": 300, \"overdue_days\": 120, \"grade\": \"VIP\", \"approval\": \"NOT_FOUND\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tool\": \"decide\", \"args\": {\"order_id\": \"O-17\"}}"
+    },
+    {
+      "role": "user",
+      "content": "도구 결과: {\"order_id\": \"O-17\", \"verdict\": \"HOLD\", \"policy_version\": \"shipment-policy/2026-12-01\", \"findings\": [{\"rule\": \"R1-재고\", \"verdict\": \"HOLD\", \"reason\": \"가용 900개, 100개 부족 — 분할 출고 불가\"}, {\"rule\": \"R2-연체\", \"verdict\": \"HOLD\", \"reason\": \"연체 120일 ≥ 90일, 승인 기록 없음\"}, {\"rule\": \"R3-품질\", \"verdict\": \"ALLOW\", \"reason\": \"출고 대상 재고 품질 검사 합격\"}], \"next_actions\": [\"추가 생산 100개의 설비·시간·품질 검사 일정 확인\", \"영업본부장에게 연체 예외 승인 요청 생성 (권한 확인 후)\"]}"
+    }
+  ],
+  "content": "{\"final\":\"현재 긴급 출고는 보류 상태입니다. 출고 가능 재고가 900개로 100개 부족하며 분할 출고도 불가합니다. 또한 120일 연체에 대한 예외 승인 기록이 없습니다. 추가 생산 100개의 일정과 품질 검사 일정을 확인하고, 권한 확인 후 연체 예외 승인을 요청해야 합니다.\"}"
+}
