@@ -5,3 +5,4 @@ data/amc.db
 .venv/
 data/amc_kg.ttl
 data/ch30.db
+.playwright-cli/
