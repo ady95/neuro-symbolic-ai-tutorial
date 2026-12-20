@@ -80,7 +80,7 @@ CREATE TABLE app_user (                 -- 시스템 사용자 (30장)
 );
 CREATE TABLE role_permission (
     role          TEXT NOT NULL,
-    permission    TEXT NOT NULL          -- 'VIEW' | 'VIEW_CREDIT' | 'VIEW_CONTRACT' | 'VIEW_PRODUCTION' | 'REQUEST_APPROVAL' | 'APPROVE' | 'SHIP'
+    permission    TEXT NOT NULL          -- 'VIEW' | 'VIEW_CREDIT' | 'VIEW_CONTRACT' | 'VIEW_PRODUCTION' | 'REQUEST_PRODUCTION' | 'REQUEST_APPROVAL' | 'APPROVE' | 'SHIP'
 );
 CREATE TABLE action_log (                -- 행동 실행 기록 (감사·중복 방지)
     log_id        INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -114,6 +114,16 @@ CREATE TABLE lead_time (                -- 공정 단계의 소요 시간 (28장
     step          TEXT NOT NULL,         -- 'INSPECTION' | 'SHIP_PREP' | 'TRANSPORT'
     subject_id    TEXT NOT NULL,         -- 제품·부서·배송처 ID
     hours         REAL NOT NULL
+);
+CREATE TABLE production_request (       -- 추가 생산 요청 (29장)
+    request_id    TEXT PRIMARY KEY,
+    order_id      TEXT NOT NULL REFERENCES sales_order,
+    product_id    TEXT NOT NULL REFERENCES product,
+    quantity      INTEGER NOT NULL,
+    equipment_id  TEXT NOT NULL REFERENCES equipment,
+    planned_arrival TEXT NOT NULL,
+    status        TEXT NOT NULL,         -- 'REQUESTED' | 'CANCELLED' | 'DONE'
+    requested_by  TEXT NOT NULL
 );
 CREATE TABLE site_receiving (           -- 배송처 입고 마감 시각 (28장)
     site_id       TEXT PRIMARY KEY REFERENCES site,
@@ -172,7 +182,9 @@ ROWS = {
         ("SALES_REP", "VIEW_CREDIT"), ("SALES_REP", "VIEW_CONTRACT"), ("SALES_REP", "VIEW_PRODUCTION"),
         ("SALES_HEAD", "VIEW_CREDIT"), ("SALES_HEAD", "VIEW_CONTRACT"), ("SALES_HEAD", "VIEW_PRODUCTION"),
         ("LOGISTICS", "VIEW_PRODUCTION"),
+        ("SALES_REP", "REQUEST_PRODUCTION"), ("SALES_HEAD", "REQUEST_PRODUCTION"),   # 29장
     ],
+    "production_request": [],
     "action_log": [],
     "work_calendar": [
         ("EQ-01", "08:00", "22:00"),        # 1라인 2교대

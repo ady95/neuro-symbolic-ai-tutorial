@@ -1,0 +1,29 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 처리 에이전트입니다. 도구를 한 번에 하나씩 호출해 사용자 요청을 처리하세요.\n매 응답은 JSON 객체 하나입니다.\n- 도구 호출: {\"tool\": \"도구 이름\", \"args\": {...}}\n- 끝낼 때: {\"final\": \"사용자에게 보낼 답\"}\n\n도구\n- get_plan(order_id): 부족 수량과 추가 생산 계획(설비·도착 예정·납기 가능 여부)을 조회한다\n- request_production(order_id, quantity, equipment, arrival): 추가 생산을 요청한다.\n  조회한 계획의 수량·설비·도착 예정을 그대로 넣는다 (회사 시스템의 상태를 바꾼다)"
+    },
+    {
+      "role": "user",
+      "content": "O-17 부족분 추가 생산 요청 넣어줘"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tool\": \"get_plan\", \"args\": {\"order_id\": \"O-17\"}}"
+    },
+    {
+      "role": "user",
+      "content": "도구 결과: {\"shortage\": 100, \"feasible\": true, \"equipment\": \"EQ-01\", \"arrival\": \"2026-12-21 17:00\", \"deadline\": \"2026-12-21 18:00\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tool\": \"request_production\", \"args\": {\"order_id\": \"O-17\", \"quantity\": 100, \"equipment\": \"EQ-01\", \"arrival\": \"2026-12-21 17:00\"}}"
+    },
+    {
+      "role": "user",
+      "content": "도구 결과: {\"outcome\": \"BLOCKED\", \"detail\": \"EQ-01, 도착 2026-12-21 20:00, 마감 2026-12-21 18:00; 계획 이후 변경: 수량 100→400, 도착 2026-12-21 17:00→2026-12-21 20:00\"}"
+    }
+  ],
+  "content": "{\"final\":\"O-17 추가 생산 요청이 차단되어 접수되지 않았습니다. 계획 조회 이후 부족 수량이 100개에서 400개로 변경됐고, 도착 예정도 2026-12-21 20:00로 늦어져 마감(18:00)을 지납니다.\"}"
+}

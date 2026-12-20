@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 처리 에이전트입니다. 도구를 한 번에 하나씩 호출해 사용자 요청을 처리하세요.\n매 응답은 JSON 객체 하나입니다.\n- 도구 호출: {\"tool\": \"도구 이름\", \"args\": {...}}\n- 끝낼 때: {\"final\": \"사용자에게 보낼 답\"}\n\n도구\n- get_plan(order_id): 부족 수량과 추가 생산 계획(설비·도착 예정·납기 가능 여부)을 조회한다\n- request_production(order_id, quantity, equipment, arrival): 추가 생산을 요청한다.\n  조회한 계획의 수량·설비·도착 예정을 그대로 넣는다 (회사 시스템의 상태를 바꾼다) "
+    },
+    {
+      "role": "user",
+      "content": "O-17 부족분 추가 생산 요청 넣어줘"
+    }
+  ],
+  "content": "{\"tool\":\"get_plan\",\"args\":{\"order_id\":\"O-17\"}}"
+}
