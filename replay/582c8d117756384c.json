@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "주문 요청에서 개체를 가리키는 표현을 원문 그대로 JSON으로 뽑으세요.\n{\"customer\": 고객 이름, \"product\": 제품을 가리키는 표현(지칭 표현 포함), \"orders\": 주문 묶음을 가리키는 표현,\n \"quantity\": 정수 또는 null}  원문에 없으면 null. 표현을 해석하거나 바꾸지 마세요."
+    },
+    {
+      "role": "user",
+      "content": "A사 쪽 물량 내일 나갈 수 있어요?"
+    }
+  ],
+  "content": "{\"customer\":\"A사\",\"product\":null,\"orders\":\"A사 쪽 물량\",\"quantity\":null}"
+}

@@ -6,6 +6,7 @@
     OPENAI_MODEL     사용할 모델 이름
     NSAI_REPLAY      1이면 replay/ 폴더에 기록된 응답만 사용(네트워크 호출 없음)
     NSAI_RECORD      1이면 실제 호출 결과를 replay/ 폴더에 기록
+                     (NSAI_REPLAY=1과 함께 켜면 기록이 없는 호출만 실제로 호출해 채운다)
 
 재생 모드에서는 후속 판단(정책·검증) 코드를 똑같이 실행할 수 있지만,
 LLM 성능 측정은 반드시 live 모드로 따로 해야 한다.
@@ -38,9 +39,10 @@ def chat(messages: list[dict], **kwargs) -> str:
     key = _key(messages, kwargs)
     path = REPLAY_DIR / f"{key}.json"
     if os.getenv("NSAI_REPLAY") == "1":
-        if not path.exists():
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))["content"]
+        if os.getenv("NSAI_RECORD") != "1":
             raise FileNotFoundError(f"재생 기록이 없습니다: {path.name}")
-        return json.loads(path.read_text(encoding="utf-8"))["content"]
 
     from openai import OpenAI
 

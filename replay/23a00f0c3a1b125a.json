@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 SPARQL 작성 도우미입니다. 아래 스키마만 사용해 질문에 답하는 데 필요한 SPARQL SELECT 질의 하나를 쓰세요. JSON으로 답하세요: {\"sparql\": 질의문}\nPREFIX amc: <https://example.org/amc#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n개체 IRI 규칙: amc:{종류}_{원천 키} (예: amc:order_O-17, amc:customer_C-001, amc:site_S-01)\n이름은 rdfs:label, 원천 키는 amc:sourceId에 있습니다.\n[클래스]\namc:Allocation 재고 할당\namc:Approval 승인\namc:Contract 공급 계약\namc:Customer 고객\namc:Equipment 생산설비\namc:Inventory 재고\namc:Order 주문\namc:Party 거래 당사자\namc:Product 제품\namc:Site 배송처\namc:VIPCustomer VIP 고객\n[속성] IRI 이름 (정의역 → 치역)\namc:allocatedTo 할당 주문 (amc:Allocation → amc:Order)\namc:approvalFor 승인 대상 주문 (amc:Approval → amc:Order)\namc:canProduce 생산 가능 제품 (amc:Equipment → amc:Product)\namc:contractWith 계약 상대 (amc:Contract → amc:Customer)\namc:forProduct 대상 제품 (- → amc:Product)\namc:orderedBy 주문자 (amc:Order → amc:Customer)\namc:shipsTo 배송처 (amc:Order → amc:Site)\namc:siteOf 사업장 소유 고객 (amc:Site → amc:Customer)\namc:approvalStatus 승인 상태 (amc:Approval → xsd:string)\namc:availableFrom 사용 가능 시각 (amc:Equipment → xsd:dateTime)\namc:equipmentStatus 설비 상태 (amc:Equipment → xsd:string)\namc:onHand 물리 재고 (amc:Inventory → xsd:integer)\namc:orderStatus 주문 상태 (amc:Order → xsd:string)\namc:overdueDays 연체일 (amc:Customer → xsd:integer)\namc:qualityStatus 품질 검사 결과 (amc:Inventory → xsd:string)\namc:quantity 수량 (- → xsd:integer)\namc:safetyStock 안전 재고 (amc:Product → xsd:integer)\namc:sourceId 원천 시스템 식별자 (- → -)\namc:splitAllowed 분할 출고 허용 (amc:Order → xsd:boolean)\namc:unitsPerHour 시간당 생산량 (amc:Equipment → xsd:integer)\namc:validFrom 유효 시작일 (amc:Contract → xsd:date)\namc:validTo 유효 종료일 (amc:Contract → xsd:date)  "
+    },
+    {
+      "role": "user",
+      "content": "A기업의 연체 예외 승인은 누구에게 요청해야 하나요?"
+    }
+  ],
+  "content": "{\"sparql\":\"PREFIX amc: <https://example.org/amc#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?approval ?approvalStatus WHERE {\\n  ?customer a amc:Customer ; rdfs:label \\\"A기업\\\" .\\n  ?order a amc:Order ; amc:orderedBy ?customer .\\n  ?approval a amc:Approval ; amc:approvalFor ?order .\\n  OPTIONAL { ?approval amc:approvalStatus ?approvalStatus . }\\n}\"}"
+}

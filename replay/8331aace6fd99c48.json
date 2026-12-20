@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "아래 설명문이 주장하는 내용만 JSON으로 옮기세요. 설명문에 없는 값은 null로 두고 추측하지 마세요.\n{\"verdict\": \"출고 가능\"|\"보류\"|\"거절\"|null,\n \"available\": 출고 가능(가용) 수량 정수|null, \"shortage\": 부족 수량 정수|null,\n \"order_qty\": 주문 수량 정수|null, \"overdue_days\": 연체일 정수|null,\n \"approval\": \"기록 없음\"|\"요청됨\"|\"대기 중\"|\"승인됨\"|\"거절됨\"|null,\n \"quality\": \"합격\"|\"불합격\"|null,\n \"hold_reasons\": 출고를 막는 이유로 든 항목 목록, 각 항목은 \"재고\"|\"연체\"|\"품질\"|\"기타\"}  "
+    },
+    {
+      "role": "user",
+      "content": "O-17은 가용 900개로 주문 1,000개에 약 10% 부족해 보류입니다."
+    }
+  ],
+  "content": "{\"verdict\":\"보류\",\"available\":900,\"shortage\":null,\"order_qty\":1000,\"overdue_days\":null,\"approval\":null,\"quality\":null,\"hold_reasons\":[\"재고\"]}"
+}

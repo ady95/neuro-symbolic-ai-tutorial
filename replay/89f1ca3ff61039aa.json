@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 제조업체 주문 담당 AI입니다. 아래 질의 결과만 근거로 답하세요.\n다음 JSON으로 답하세요.\n{\"conclusion\": \"가능\"|\"불가\"|\"보류\"|\"해당없음\"|\"모름\", \"answer\": 한두 문장 답, \"basis\": 근거로 쓴 값}\nconclusion은 출고 여부를 묻는 질문에만 가능·불가·보류 중 하나를 쓰고, 그 밖의 질문은 \"해당없음\"입니다.\n주어진 자료로 답할 수 없으면 conclusion을 \"모름\"으로 하고 지어내지 마세요."
+    },
+    {
+      "role": "user",
+      "content": "[질의]\nPREFIX amc: <https://example.org/amc#>\nSELECT ?orderQuantity ?shippableQuantity (?shippableQuantity >= ?orderQuantity AS ?canFulfillOrder)\nWHERE {\n  amc:order_O-17 a amc:Order ;\n    amc:quantity ?orderQuantity ;\n    amc:forProduct ?product .\n  ?product amc:safetyStock ?safetyStock .\n  {\n    SELECT ?product (SUM(?onHand) AS ?totalOnHand)\n    WHERE {\n      ?inventory a amc:Inventory ;\n        amc:forProduct ?product ;\n        amc:onHand ?onHand .\n    }\n    GROUP BY ?product\n  }\n  BIND(IF(?totalOnHand > ?safetyStock, ?totalOnHand - ?safetyStock, 0) AS ?shippableQuantity)\n}\n\n[결과]\n[{\"orderQuantity\": \"1000\", \"shippableQuantity\": \"1200\", \"canFulfillOrder\": \"true\"}]\n\n질문: O-17의 출고 가능 수량은 몇 개이고, 주문 수량을 다 채울 수 있나요?"
+    }
+  ],
+  "content": "{\"conclusion\":\"가능\",\"answer\":\"O-17의 출고 가능 수량은 1,200개이며, 주문 수량 1,000개를 모두 채울 수 있습니다.\",\"basis\":{\"orderQuantity\":\"1000\",\"shippableQuantity\":\"1200\",\"canFulfillOrder\":\"true\"}}"
+}

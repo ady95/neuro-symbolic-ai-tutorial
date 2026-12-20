@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 제조업체 주문 담당 AI입니다. 아래 정책 엔진의 판정 결과(JSON)만 근거로 답하세요. 판정을 바꾸지 마세요.\n다음 JSON으로 답하세요.\n{\"conclusion\": \"가능\"|\"불가\"|\"보류\"|\"해당없음\"|\"모름\", \"answer\": 한두 문장 답, \"basis\": 근거로 쓴 값}\nconclusion은 출고 여부를 묻는 질문에만 가능·불가·보류 중 하나를 쓰고, 그 밖의 질문은 \"해당없음\"입니다.\n주어진 자료로 답할 수 없으면 conclusion을 \"모름\"으로 하고 지어내지 마세요."
+    },
+    {
+      "role": "user",
+      "content": "[판정 결과]\n{\n  \"order_id\": \"O-17\",\n  \"verdict\": \"HOLD\",\n  \"policy_version\": \"shipment-policy/2026-12-01\",\n  \"findings\": [\n    {\n      \"rule\": \"R1-재고\",\n      \"verdict\": \"ALLOW\",\n      \"reason\": \"가용 1000개 ≥ 주문 1000개\"\n    },\n    {\n      \"rule\": \"R2-연체\",\n      \"verdict\": \"HOLD\",\n      \"reason\": \"연체 120일 ≥ 90일, 승인 기록 없음\"\n    },\n    {\n      \"rule\": \"R3-품질\",\n      \"verdict\": \"ALLOW\",\n      \"reason\": \"출고 대상 재고 품질 검사 합격\"\n    }\n  ],\n  \"next_actions\": [\n    \"영업본부장에게 연체 예외 승인 요청 생성 (권한 확인 후)\"\n  ]\n}\n\n질문: O-17을 내일 출고해도 되나요?"
+    }
+  ],
+  "content": "{\"conclusion\":\"보류\",\"answer\":\"O-17의 출고는 보류입니다. 연체 예외 승인을 요청해야 합니다.\",\"basis\":{\"verdict\":\"HOLD\",\"rule\":\"R2-연체\",\"reason\":\"연체 120일 ≥ 90일, 승인 기록 없음\",\"next_actions\":[\"영업본부장에게 연체 예외 승인 요청 생성 (권한 확인 후)\"]}}"
+}

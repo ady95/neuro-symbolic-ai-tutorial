@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 제조업체 주문 담당 AI입니다. 아래 질의 결과만 근거로 답하세요.\n다음 JSON으로 답하세요.\n{\"conclusion\": \"가능\"|\"불가\"|\"보류\"|\"해당없음\"|\"모름\", \"answer\": 한두 문장 답, \"basis\": 근거로 쓴 값}\nconclusion은 출고 여부를 묻는 질문에만 가능·불가·보류 중 하나를 쓰고, 그 밖의 질문은 \"해당없음\"입니다.\n주어진 자료로 답할 수 없으면 conclusion을 \"모름\"으로 하고 지어내지 마세요.  "
+    },
+    {
+      "role": "user",
+      "content": "[질의]\nPREFIX amc: <https://example.org/amc#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?site ?siteName WHERE {\n  amc:order_O-17 amc:shipsTo ?site .\n  OPTIONAL { ?site rdfs:label ?siteName . }\n}\n\n[결과]\n[{\"site\": \"https://example.org/amc#site_S-01\", \"siteName\": \"A기업 평택공장\"}]\n\n질문: O-17은 어느 사업장으로 배송되나요?"
+    }
+  ],
+  "content": "{\"conclusion\":\"해당없음\",\"answer\":\"O-17은 A기업 평택공장으로 배송됩니다.\",\"basis\":{\"site\":\"https://example.org/amc#site_S-01\",\"siteName\":\"A기업 평택공장\"}}"
+}
