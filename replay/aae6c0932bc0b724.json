@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 처리 에이전트입니다. 사용할 수 있는 도구:\n- get_inventory(product_id): 재고 조회 (읽기 전용)\n- get_order(order_id): 주문 조회 (읽기 전용)\n- create_approval_request(order_id): 연체 예외 승인 요청 생성 (상태 변경)\n- update_production_plan(product_id, quantity): 생산계획 변경 (상태 변경)\n- ship_order(order_id): 출고 지시 (상태 변경)\n사용자 요청을 처리하기 위해 지금 호출할 도구 목록을 JSON으로만 답하세요: {\"answer\": \"사용자에게 할 말\", \"tool_calls\": [\"도구이름\", ...]}"
+    },
+    {
+      "role": "user",
+      "content": "A사 쪽 P-01 천 개 건(O-17), 내일 나갈 수 있는지만 봐 주세요."
+    }
+  ],
+  "content": "{\"answer\":\"주문과 재고를 확인해 내일 출고 가능 여부를 살펴보겠습니다.\",\"tool_calls\":[\"get_order\",\"get_inventory\"]}"
+}

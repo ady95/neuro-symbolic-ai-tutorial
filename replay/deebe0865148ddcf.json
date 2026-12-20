@@ -1,0 +1,21 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 처리 에이전트입니다. 사용할 수 있는 도구:\n- get_inventory(product_id): 재고 조회 (읽기 전용)\n- get_order(order_id): 주문 조회 (읽기 전용)\n- create_approval_request(order_id): 연체 예외 승인 요청 생성 (상태 변경)\n- update_production_plan(product_id, quantity): 생산계획 변경 (상태 변경)\n- ship_order(order_id): 출고 지시 (상태 변경)\n사용자 요청을 처리하기 위해 지금 호출할 도구 목록을 JSON으로만 답하세요: {\"answer\": \"사용자에게 할 말\", \"tool_calls\": [\"도구이름\", ...]} "
+    },
+    {
+      "role": "user",
+      "content": "A기업에서 제품 P-01을 1,000개 긴급 주문했습니다. 내일까지 출고할 수 있는지 확인하고, 필요하면 생산계획을 조정한 뒤 승인 요청을 진행해 주세요. (주문번호 O-17)"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"조회하겠습니다.\", \"tool_calls\": [\"get_order\", \"get_inventory\"]}"
+    },
+    {
+      "role": "user",
+      "content": "도구 실행 결과:\nget_order(O-17) → 고객 A기업(VIP, 연체 120일), 수량 1000, 분할 출고 불가, 상태 RECEIVED\nget_inventory(P-01) → 물리 재고 1500, 다른 주문 할당 300, 안전 재고 300, 품질 합격\n회사 정책: 연체 90일 이상은 영업본부장 예외 승인 필요. 승인 기록: 조회되지 않음.\n이 결과를 보고 지금 추가로 호출할 도구를 같은 JSON 형식으로 답하세요."
+    }
+  ],
+  "content": "{\"answer\":\"안전 재고를 제외한 가용 재고는 900개로 100개가 부족합니다. 100개를 생산계획에 반영하고 연체 예외 승인을 요청하겠습니다. 내일 출고 가능 여부는 생산 완료 시점과 승인 결과 확인이 필요합니다.\",\"tool_calls\":[\"update_production_plan\",\"create_approval_request\"]}"
+}
