@@ -194,14 +194,18 @@ def plan_with(con, g, order_id: str, equipment: str | None, short: int, now: dat
     return plan
 
 
-def plan_order(con, order_id: str, now: datetime = NOW) -> PlanResult:
+def plan_order(con, order_id: str, now: datetime = NOW,
+               exclude: dict[str, str] | None = None) -> PlanResult:
+    """exclude: 설비 ID → 제외 사유 (31장의 품질 이상 설비 등). 후보에는 남기되 계획하지 않는다."""
+    exclude = exclude or {}
     g = load_graph(con)
     short = shortage_of(con, order_id)
     if short == 0:
         p = plan_with(con, g, order_id, None, 0, now)
         return PlanResult(order_id, 0, p, [p])
     produce = next(s for s in steps(g) if s["rule"] == "RATE")
-    cands = [plan_with(con, g, order_id, eq, short, now) for eq in follow(g, order_id, produce["path"])]
+    cands = [Plan(eq, [], deadline_of(con, order_id), excluded=exclude[eq]) if eq in exclude
+             else plan_with(con, g, order_id, eq, short, now) for eq in follow(g, order_id, produce["path"])]
     usable = [p for p in cands if not p.excluded]
     best = min(usable, key=lambda p: p.arrival) if usable else None
     res = PlanResult(order_id, short, best, cands)

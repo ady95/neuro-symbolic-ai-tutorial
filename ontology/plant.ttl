@@ -1,0 +1,29 @@
+@prefix amc:  <https://example.org/amc#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# 설비 지식그래프 확장 (31장) — 부품·정비 이력·공급사 통지·생산 로트 품질
+# 장착 상태는 따로 저장하지 않는다. 정비 이력(장착 사건)에서 '현재 장착'을 추론한다.
+
+amc:PartInstallation a owl:Class ; rdfs:label "부품 장착(정비 이력)"@ko .
+amc:SupplierNotice   a owl:Class ; rdfs:label "공급사 통지"@ko .
+amc:ProductionLot    a owl:Class ; rdfs:label "생산 로트"@ko .
+amc:QualityRule      a owl:Class ; rdfs:label "품질 제외 규칙"@ko .
+
+amc:onEquipment  a owl:ObjectProperty ; rdfs:label "대상 설비"@ko ; rdfs:range amc:Equipment .
+amc:producedBy   a owl:ObjectProperty ; rdfs:label "생산 설비"@ko ;
+    rdfs:domain amc:ProductionLot ; rdfs:range amc:Equipment .
+amc:partType     a owl:DatatypeProperty ; rdfs:label "부품 종류"@ko .
+amc:partLot      a owl:DatatypeProperty ; rdfs:label "부품 로트"@ko .
+amc:eventDate    a owl:DatatypeProperty ; rdfs:label "일자"@ko ; rdfs:range xsd:date .
+amc:defectRate   a owl:DatatypeProperty ; rdfs:label "불량률(%)"@ko ; rdfs:range xsd:decimal .
+amc:threshold    a owl:DatatypeProperty ; rdfs:label "기준값"@ko .
+amc:noticeText   a owl:DatatypeProperty ; rdfs:label "통지 내용"@ko .
+
+amc:rule_recall a amc:QualityRule ; rdfs:label "사용 중지 부품 장착"@ko ;
+    rdfs:comment "현재 장착된 부품의 로트가 공급사 사용 중지 권고 대상이면 제외"@ko .
+
+amc:rule_defect a amc:QualityRule ; rdfs:label "최근 로트 불량률 초과"@ko ;
+    rdfs:comment "가장 최근 생산 로트의 불량률이 기준값을 넘으면 제외"@ko ;
+    amc:threshold 1.0 .
