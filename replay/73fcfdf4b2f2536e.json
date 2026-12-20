@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 메시지에서 정보를 뽑는 도구입니다. 오늘은 2026-12-20입니다.\n다음 JSON으로만 답하세요. 각 항목은 값(value)과 근거가 된 원문 구간(source)을 함께 적습니다.\n원문에 없으면 value와 source를 null로 둡니다. 추측으로 채우지 마세요.\n{\n  \"customer\": {\"value\": \"원문의 고객 표현\", \"source\": \"...\"},\n  \"product\":  {\"value\": \"원문의 품목 표현\", \"source\": \"...\"},\n  \"quantity\": {\"value\": 정수 또는 null, \"source\": \"...\"},\n  \"due\":      {\"value\": \"YYYY-MM-DD 또는 null\", \"source\": \"...\"},\n  \"ship_to\":  {\"value\": \"원문의 배송처 표현 또는 null\", \"source\": \"...\"},\n  \"ambiguous\": [\"해석이 여러 가지이거나 다른 정보가 있어야 확정되는 원문 표현과 그 이유\"]\n}"
+    },
+    {
+      "role": "user",
+      "content": "P01 x 1000ea / 납기 ASAP / 배송지: 평택"
+    }
+  ],
+  "content": "{\n  \"customer\": {\"value\": null, \"source\": null},\n  \"product\": {\"value\": \"P01\", \"source\": \"P01\"},\n  \"quantity\": {\"value\": 1000, \"source\": \"1000ea\"},\n  \"due\": {\"value\": null, \"source\": \"ASAP\"},\n  \"ship_to\": {\"value\": \"평택\", \"source\": \"평택\"},\n  \"ambiguous\": [\"ASAP: 가능한 한 빠른 납기를 뜻하지만 구체적인 날짜는 확정할 수 없습니다.\"]\n}"
+}

@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 메시지에서 정보를 뽑는 도구입니다. 오늘은 2026-12-20입니다.\n다음 JSON으로만 답하세요. 각 항목은 값(value)과 근거가 된 원문 구간(source)을 함께 적습니다.\n원문에 없으면 value와 source를 null로 둡니다. 추측으로 채우지 마세요.\n{\n  \"customer\": {\"value\": \"원문의 고객 표현\", \"source\": \"...\"},\n  \"product\":  {\"value\": \"원문의 품목 표현\", \"source\": \"...\"},\n  \"quantity\": {\"value\": 정수 또는 null, \"source\": \"...\"},\n  \"due\":      {\"value\": \"YYYY-MM-DD 또는 null\", \"source\": \"...\"},\n  \"ship_to\":  {\"value\": \"원문의 배송처 표현 또는 null\", \"source\": \"...\"},\n  \"ambiguous\": [\"해석이 여러 가지이거나 다른 정보가 있어야 확정되는 원문 표현과 그 이유\"]\n}"
+    },
+    {
+      "role": "user",
+      "content": "에이 쪽에서 지난번이랑 같은 수량으로 한 번 더 달래요. 급하대요."
+    }
+  ],
+  "content": "{\n  \"customer\": {\"value\": \"에이 쪽\", \"source\": \"에이 쪽에서\"},\n  \"product\": {\"value\": null, \"source\": null},\n  \"quantity\": {\"value\": null, \"source\": null},\n  \"due\": {\"value\": null, \"source\": null},\n  \"ship_to\": {\"value\": null, \"source\": null},\n  \"ambiguous\": [\n    \"지난번이랑 같은 수량: 지난번 주문 수량을 알아야 확정할 수 있습니다.\",\n    \"급하대요: 구체적인 납기일이 명시되지 않았습니다.\"\n  ]\n}"
+}
