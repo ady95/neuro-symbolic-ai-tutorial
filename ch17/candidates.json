@@ -1,0 +1,395 @@
+[
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "concept",
+    "name": "물리 재고",
+    "statement": "창고에 실제로 있는 수량이다. 다른 주문에 할당된 수량과 안전 재고를 차감한 가용 재고와 구분된다.",
+    "quote": "물리 재고는 창고에 실제로 있는 수량이다.",
+    "maps_to": "물리 재고",
+    "provenance": {
+      "section": "1. 출고 가능 수량",
+      "start": 82,
+      "end": 105
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "concept",
+    "name": "가용 재고",
+    "statement": "물리 재고에서 다른 주문에 할당된 수량과 안전 재고를 뺀 수량이다. 창고에 실제로 있는 수량인 물리 재고와 구분된다.",
+    "quote": "가용 재고는 물리 재고에서 다른 주문에 할당된 수량과 안전 재고를 뺀 수량이다.",
+    "maps_to": "NEW",
+    "provenance": {
+      "section": "1. 출고 가능 수량",
+      "start": 108,
+      "end": 152
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "relation",
+    "name": "제품별 안전 재고",
+    "statement": "안전 재고는 제품별로 정한다.",
+    "quote": "안전 재고는 제품별로 정하며, 제어 모듈(P-01)의 안전 재고는 300개이다.",
+    "provenance": {
+      "section": "1. 출고 가능 수량",
+      "start": 182,
+      "end": 226
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "출고 가능 여부 판단",
+    "statement": "출고 가능 여부는 반드시 가용 재고로 판단한다.",
+    "quote": "출고 가능 여부는 반드시 가용 재고로 판단한다.",
+    "provenance": {
+      "section": "1. 출고 가능 수량",
+      "start": 153,
+      "end": 179
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "제어 모듈 안전 재고",
+    "statement": "제어 모듈(P-01)의 안전 재고는 300개이다.",
+    "quote": "안전 재고는 제품별로 정하며, 제어 모듈(P-01)의 안전 재고는 300개이다.",
+    "provenance": {
+      "section": "1. 출고 가능 수량",
+      "start": 182,
+      "end": 226
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "안전 재고 사용 제한",
+    "statement": "안전 재고는 영업 요청만으로 사용할 수 없다.",
+    "quote": "안전 재고는 영업 요청만으로 사용할 수 없다.",
+    "provenance": {
+      "section": "1. 출고 가능 수량",
+      "start": 227,
+      "end": 252
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "분할 출고 비허용 주문",
+    "statement": "고객이 분할 출고를 허용하지 않은 주문은 전체 수량을 한 번에 출고해야 한다.",
+    "quote": "고객이 분할 출고를 허용하지 않은 주문은 전체 수량을 한 번에 출고해야 한다.",
+    "provenance": {
+      "section": "2. 분할 출고",
+      "start": 268,
+      "end": 311
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "가용 재고 부족 시 출고일 안내",
+    "statement": "가용 재고가 주문 수량보다 적으면 부족분의 생산 일정을 확인한 뒤 출고일을 다시 안내한다.",
+    "quote": "가용 재고가 주문 수량보다 적으면 부족분의 생산 일정을 확인한 뒤 출고일을 다시 안내한다.",
+    "provenance": {
+      "section": "2. 분할 출고",
+      "start": 314,
+      "end": 364
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "출고 재고의 품질 검사",
+    "statement": "품질 검사에 합격한 재고만 출고할 수 있다.",
+    "quote": "품질 검사에 합격한 재고만 출고할 수 있다.",
+    "provenance": {
+      "section": "3. 품질 확인",
+      "start": 380,
+      "end": 404
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "추가 생산분 품질 검사",
+    "statement": "추가 생산분은 별도 품질 검사를 마친 뒤 출고한다.",
+    "quote": "추가 생산분은 별도 품질 검사를 마친 뒤 출고한다.",
+    "provenance": {
+      "section": "3. 품질 확인",
+      "start": 407,
+      "end": 435
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "선입금 조건 거래처 출고",
+    "statement": "선입금 조건 거래처는 입금 완료가 확인된 뒤 출고한다.",
+    "quote": "선입금 조건 거래처는 입금 완료가 확인된 뒤 출고한다.",
+    "provenance": {
+      "section": "4. 결제 조건 확인",
+      "start": 454,
+      "end": 484
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "입금 예정 통보의 취급",
+    "statement": "입금 예정 통보는 입금 완료로 보지 않는다.",
+    "quote": "입금 예정 통보는 입금 완료로 보지 않는다.",
+    "provenance": {
+      "section": "4. 결제 조건 확인",
+      "start": 485,
+      "end": 509
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "외상 조건 거래처 연체 기준",
+    "statement": "외상 조건 거래처는 여신관리규정의 연체 기준을 따른다.",
+    "quote": "외상 조건 거래처는 여신관리규정의 연체 기준을 따른다.",
+    "provenance": {
+      "section": "4. 결제 조건 확인",
+      "start": 512,
+      "end": 542
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "긴급 주문 출고 요건",
+    "statement": "긴급 주문이라도 출고 가능 수량, 분할 출고, 품질 확인, 결제 조건 확인 요건을 생략하지 않는다.",
+    "quote": "긴급 주문이라도 위 1~4의 요건을 생략하지 않는다.",
+    "provenance": {
+      "section": "5. 긴급 주문",
+      "start": 558,
+      "end": 587
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "출고업무매뉴얼",
+    "kind": "rule",
+    "name": "긴급 주문 처리 순서",
+    "statement": "긴급 주문은 처리 순서만 앞당긴다.",
+    "quote": "긴급 주문은 처리 순서만 앞당긴다.",
+    "provenance": {
+      "section": "5. 긴급 주문",
+      "start": 588,
+      "end": 607
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "concept",
+    "name": "공급 계약",
+    "statement": "회사와 고객 사이에 제품 공급을 정한 계약이다.",
+    "quote": "# 제품 공급 계약서 (요약본)",
+    "maps_to": "공급 계약",
+    "provenance": {
+      "section": "",
+      "start": 0,
+      "end": 17
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "concept",
+    "name": "공급자",
+    "statement": "제품을 공급하는 계약 당사자다. 구매자와 구분되는 역할이다.",
+    "quote": "- 공급자: AI Manufacturing Corp. (이하 \"회사\")",
+    "maps_to": "NEW",
+    "provenance": {
+      "section": "당사자",
+      "start": 43,
+      "end": 82
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "concept",
+    "name": "구매자",
+    "statement": "제품을 구매하는 계약 당사자다. 이 계약에서는 고객을 가리키며 공급자와 구분되는 역할이다.",
+    "quote": "- 구매자: A기업 (이하 \"고객\", 거래처 코드 C-001)",
+    "maps_to": "NEW",
+    "provenance": {
+      "section": "당사자",
+      "start": 83,
+      "end": 117
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "concept",
+    "name": "대상 제품",
+    "statement": "공급 계약에 따라 회사가 고객에게 공급하는 제품이다.",
+    "quote": "회사는 고객에게 제어 모듈(제품 코드 P-01)을 공급한다.",
+    "maps_to": "대상 제품",
+    "provenance": {
+      "section": "제1조 (대상 제품)",
+      "start": 134,
+      "end": 167
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "concept",
+    "name": "납품 장소",
+    "statement": "제품을 납품하기로 정한 장소다.",
+    "quote": "납품 장소는 고객의 평택공장(경기도 평택시)으로 한다.",
+    "maps_to": "NEW",
+    "provenance": {
+      "section": "제3조 (납품 장소)",
+      "start": 244,
+      "end": 274
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "concept",
+    "name": "외상 조건",
+    "statement": "고객이 출고일이 속한 달의 말일부터 30일 이내에 대금을 지급하는 조건이다.",
+    "quote": "1. 고객은 출고일이 속한 달의 말일부터 30일 이내에 대금을 지급한다(외상 조건).",
+    "maps_to": "NEW",
+    "provenance": {
+      "section": "제4조 (대금 지급)",
+      "start": 313,
+      "end": 360
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "relation",
+    "name": "공급 계약의 당사자",
+    "statement": "이 공급 계약의 공급자는 AI Manufacturing Corp.이고 구매자는 A기업이다.",
+    "quote": "- 공급자: AI Manufacturing Corp. (이하 \"회사\")\n- 구매자: A기업 (이하 \"고객\", 거래처 코드 C-001)",
+    "maps_to": "계약 상대",
+    "provenance": {
+      "section": "당사자",
+      "start": 43,
+      "end": 117
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "relation",
+    "name": "대상 제품 공급",
+    "statement": "회사는 고객에게 제어 모듈을 공급한다.",
+    "quote": "회사는 고객에게 제어 모듈(제품 코드 P-01)을 공급한다.",
+    "maps_to": "대상 제품",
+    "provenance": {
+      "section": "제1조 (대상 제품)",
+      "start": 134,
+      "end": 167
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "relation",
+    "name": "계약의 납품 장소",
+    "statement": "이 계약의 납품 장소는 고객의 평택공장이다.",
+    "quote": "납품 장소는 고객의 평택공장(경기도 평택시)으로 한다.",
+    "maps_to": "배송처",
+    "provenance": {
+      "section": "제3조 (납품 장소)",
+      "start": 244,
+      "end": 274
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "rule",
+    "name": "계약 효력 기간",
+    "statement": "계약은 2026년 1월 1일부터 2026년 12월 31일까지 효력이 있다.",
+    "quote": "이 계약은 2026년 1월 1일부터 2026년 12월 31일까지 효력이 있다.",
+    "maps_to": "유효 시작일, 유효 종료일",
+    "provenance": {
+      "section": "제2조 (계약 기간)",
+      "start": 184,
+      "end": 227
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "rule",
+    "name": "납품 장소 변경",
+    "statement": "납품 장소를 변경하려면 서면 합의로 한다.",
+    "quote": "납품 장소의 변경은 서면 합의로 한다.",
+    "maps_to": "배송처",
+    "provenance": {
+      "section": "제3조 (납품 장소)",
+      "start": 275,
+      "end": 296
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "rule",
+    "name": "대금 지급 기한",
+    "statement": "고객은 출고일이 속한 달의 말일부터 30일 이내에 대금을 지급한다.",
+    "quote": "1. 고객은 출고일이 속한 달의 말일부터 30일 이내에 대금을 지급한다(외상 조건).",
+    "maps_to": "",
+    "provenance": {
+      "section": "제4조 (대금 지급)",
+      "start": 313,
+      "end": 360
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "rule",
+    "name": "지급 기한 초과 시 출고 제한",
+    "statement": "지급 기한을 넘긴 경우 회사는 여신관리규정에 따라 출고를 제한할 수 있다.",
+    "quote": "2. 지급 기한을 넘긴 경우 회사는 회사의 여신관리규정에 따라 출고를 제한할 수 있다.",
+    "maps_to": "",
+    "provenance": {
+      "section": "제4조 (대금 지급)",
+      "start": 361,
+      "end": 409
+    },
+    "status": "PROPOSED"
+  },
+  {
+    "source": "CT-2026-A_공급계약서",
+    "kind": "rule",
+    "name": "분할 납품 제한",
+    "statement": "고객의 서면 동의가 없는 한 주문 수량은 한 번에 납품한다.",
+    "quote": "고객의 서면 동의가 없는 한 주문 수량은 한 번에 납품한다.",
+    "maps_to": "분할 출고 허용",
+    "provenance": {
+      "section": "제5조 (분할 납품)",
+      "start": 426,
+      "end": 459
+    },
+    "status": "PROPOSED"
+  }
+]

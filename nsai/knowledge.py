@@ -60,3 +60,44 @@ def quote_found(c: Candidate, text: str) -> bool:
     """인용문이 원문에 그대로 있는가 (공백 차이만 허용)."""
     q = _norm(c.quote)
     return bool(q) and q in _norm(text)
+
+
+def locate(quote: str, text: str) -> dict | None:
+    """인용문의 위치(조항 제목, 글자 위치)를 찾는다. 없으면 None."""
+    q = _norm(quote)
+    flat, index = [], []                    # 공백을 하나로 접은 텍스트와 원래 위치
+    prev_space = False
+    for i, ch in enumerate(text):
+        if ch.isspace():
+            if prev_space:
+                continue
+            ch, prev_space = " ", True
+        else:
+            prev_space = False
+        flat.append(ch)
+        index.append(i)
+    pos = "".join(flat).find(q)
+    if not q or pos < 0:
+        return None
+    start, end = index[pos], index[pos + len(q) - 1] + 1
+    heading = ""
+    for line in text[:start].splitlines():
+        if line.startswith("#"):
+            heading = line.lstrip("# ").strip()
+    return {"section": heading, "start": start, "end": end}
+
+
+ONTOLOGY_HINT = """회사 온톨로지에 이미 있는 개념(클래스)과 관계:
+{labels}
+각 concept 후보에는 maps_to를 적으세요: 위 목록의 개념과 같으면 그 이름, 새 개념이면 "NEW".
+비슷하지만 업무상 다른 개념은 하나로 합치지 말고 따로 적고, 차이를 statement에 쓰세요."""
+
+
+def extract_with_ontology(doc_name: str, labels: list[str], run: int = 0) -> tuple[list[dict], list[str]]:
+    """온톨로지 개념 목록을 함께 주고 추출한다. 후보마다 maps_to가 붙는다."""
+    text = load_doc(doc_name)
+    system = EXTRACT_PROMPT.replace('"quote": "..."}', '"quote": "...", "maps_to": "..."}') + "\n" \
+        + ONTOLOGY_HINT.format(labels=", ".join(labels))
+    out = chat_json([{"role": "system", "content": system + " " * run},
+                     {"role": "user", "content": f"문서 이름: {doc_name}\n\n{text}"}])
+    return list(out.get("candidates", [])), list(out.get("questions", []))
