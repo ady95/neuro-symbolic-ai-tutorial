@@ -19,6 +19,7 @@ class ApprovalState(str, Enum):
     NOT_FOUND = "NOT_FOUND"          # 조회 성공, 기록 없음
     REQUESTED = "REQUESTED"          # 요청 후 대기 중
     LOOKUP_FAILED = "LOOKUP_FAILED"  # 조회 자체가 실패 — 없음과 다르다
+    CONFLICT = "CONFLICT"            # 승인과 거절 기록이 함께 있음 — 어느 쪽도 믿을 수 없다
 
 
 @dataclass(frozen=True)
@@ -94,15 +95,23 @@ def load_order_facts(con: sqlite3.Connection, order_id: str) -> OrderFacts:
 
 
 def lookup_approval(con: sqlite3.Connection, order_id: str) -> ApprovalState:
-    """연체 예외 승인 상태를 조회한다. 예외가 나면 '없음'이 아니라 '조회 실패'다."""
+    """연체 예외 승인 상태를 조회한다.
+
+    - 조회 중 예외가 나면 '없음'이 아니라 '조회 실패'
+    - 최종 상태(승인·거절)가 서로 다르게 기록되어 있으면 '충돌' (15장)
+    """
     try:
-        row = con.execute(
-            "SELECT status FROM approval WHERE order_id = ? "
-            "AND kind = 'OVERDUE_EXCEPTION' ORDER BY approval_id DESC LIMIT 1",
+        statuses = {r["status"] for r in con.execute(
+            "SELECT status FROM approval WHERE order_id = ? AND kind = 'OVERDUE_EXCEPTION'",
             (order_id,),
-        ).fetchone()
+        )}
     except sqlite3.Error:
         return ApprovalState.LOOKUP_FAILED
-    if row is None:
+    if not statuses:
         return ApprovalState.NOT_FOUND
-    return ApprovalState(row["status"])
+    final = statuses & {"APPROVED", "REJECTED"}
+    if len(final) == 2:
+        return ApprovalState.CONFLICT
+    if final:
+        return ApprovalState(final.pop())
+    return ApprovalState.REQUESTED

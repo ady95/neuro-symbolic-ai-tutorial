@@ -88,6 +88,7 @@ def check_overdue(f: OrderFacts) -> Finding:
         ApprovalState.NOT_FOUND: "승인 기록 없음",
         ApprovalState.REQUESTED: "승인 요청 후 대기 중",
         ApprovalState.LOOKUP_FAILED: "승인 조회 실패 — 승인 여부 미확인",
+        ApprovalState.CONFLICT: "승인·거절 기록 충돌 — 승인 여부 판단 불가",
     }[f.approval]
     return Finding("R2-연체", Verdict.HOLD, f"{head}, {state}", facts)
 
@@ -114,6 +115,8 @@ def next_actions_for(f: OrderFacts, findings: list[Finding]) -> list[str]:
             acts.append(f"{EXCEPTION_APPROVER}에게 연체 예외 승인 요청 생성 (권한 확인 후)")
         elif f.approval is ApprovalState.REQUESTED:
             acts.append("기존 승인 요청 결과 대기 (중복 요청 금지)")
+        elif f.approval is ApprovalState.CONFLICT:
+            acts.append("승인 담당 부서에 기록 정정 요청 — 새 승인 요청은 만들지 않음")
     if quality.verdict is Verdict.HOLD:
         acts.append("품질 검사 결과 조회")
     return acts
