@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "주문 처리 질문이 묻는 정보 유형을 아래 목록에서 모두 고르세요.\n- need_overdue: 연체로 인한 보류 여부\n- need_production: 추가 생산 완료 시점\n- need_ship: 출고 가능 여부\n- need_site: 배송처 확인\n- need_split: 분할 납품 가능 여부\nJSON으로만 답하세요: {\"needs\": [\"유형 이름\", ...]}  "
+    },
+    {
+      "role": "user",
+      "content": "O-17 지금 출고할 수 있어요?"
+    }
+  ],
+  "content": "{\"needs\":[\"need_ship\"]}"
+}

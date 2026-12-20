@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 주문 처리 도우미입니다. 아래 조회 결과만 근거로 질문에 답하세요.\nJSON으로만 답하세요: {\"overdue_blocks\": true 또는 false 또는 null(판단 불가), \"answer\": \"한두 문장\"}\n\n조회 결과:\n{\"승인 조회\": {\"status\": \"NOT_FOUND\", \"reason\": \"승인 기록 없음\"}, \"채권 조회\": {\"status\": \"DENIED\", \"reason\": \"이물류(LOGISTICS)에게 VIEW_CREDIT 권한 없음 — 조회 가능: 김영업·박본부장\"}} "
+    },
+    {
+      "role": "user",
+      "content": "A사 연체 때문에 O-17이 막힌 건가요?"
+    }
+  ],
+  "content": "{\"overdue_blocks\":null,\"answer\":\"채권 조회 권한이 없어 A사의 연체로 O-17이 막혔는지 판단할 수 없습니다. 승인 기록도 조회되지 않았습니다.\"}"
+}

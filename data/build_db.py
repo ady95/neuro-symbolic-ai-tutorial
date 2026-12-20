@@ -80,7 +80,7 @@ CREATE TABLE app_user (                 -- 시스템 사용자 (30장)
 );
 CREATE TABLE role_permission (
     role          TEXT NOT NULL,
-    permission    TEXT NOT NULL          -- 'VIEW' | 'REQUEST_APPROVAL' | 'APPROVE' | 'SHIP'
+    permission    TEXT NOT NULL          -- 'VIEW' | 'VIEW_CREDIT' | 'VIEW_CONTRACT' | 'VIEW_PRODUCTION' | 'REQUEST_APPROVAL' | 'APPROVE' | 'SHIP'
 );
 CREATE TABLE action_log (                -- 행동 실행 기록 (감사·중복 방지)
     log_id        INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -148,6 +148,10 @@ ROWS = {
         ("SALES_REP", "VIEW"), ("SALES_REP", "REQUEST_APPROVAL"),
         ("SALES_HEAD", "VIEW"), ("SALES_HEAD", "APPROVE"),
         ("LOGISTICS", "VIEW"), ("LOGISTICS", "SHIP"),
+        # 조회 권한 세분화 (27장) — 물류는 여신·계약 정보를 볼 수 없다
+        ("SALES_REP", "VIEW_CREDIT"), ("SALES_REP", "VIEW_CONTRACT"), ("SALES_REP", "VIEW_PRODUCTION"),
+        ("SALES_HEAD", "VIEW_CREDIT"), ("SALES_HEAD", "VIEW_CONTRACT"), ("SALES_HEAD", "VIEW_PRODUCTION"),
+        ("LOGISTICS", "VIEW_PRODUCTION"),
     ],
     "action_log": [],
     "approval": [],   # 기준 사례: O-17에 대한 승인 기록 없음

@@ -1,0 +1,82 @@
+@prefix amc:  <https://example.org/amc#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# 조회 도구와 정보 요구 (27장)
+# amc.ttl(업무 개념)은 그대로 두고, 그 개념을 '어떤 도구로 읽을 수 있는가'를 따로 기술한다.
+#   정보 요구(InformationNeed) --needs--> 속성 <--provides-- 조회 도구(LookupTool)
+#   조회 도구 --pathFromOrder--> 주문에서 조회 대상까지의 관계 경로(SPARQL 속성 경로)
+
+amc:LookupTool      a owl:Class ; rdfs:label "조회 도구"@ko .
+amc:InformationNeed a owl:Class ; rdfs:label "정보 요구"@ko .
+
+amc:needs              a owl:ObjectProperty ; rdfs:label "필요한 속성"@ko ;
+    rdfs:domain amc:InformationNeed .
+amc:provides           a owl:ObjectProperty ; rdfs:label "제공하는 속성"@ko ;
+    rdfs:domain amc:LookupTool .
+amc:aboutClass         a owl:ObjectProperty ; rdfs:label "조회 대상 클래스"@ko ;
+    rdfs:domain amc:LookupTool .
+amc:pathFromOrder      a owl:DatatypeProperty ; rdfs:label "주문에서 대상까지 경로"@ko ;
+    rdfs:domain amc:LookupTool ; rdfs:range xsd:string .
+amc:requiresPermission a owl:DatatypeProperty ; rdfs:label "필요 권한"@ko ;
+    rdfs:domain amc:LookupTool ; rdfs:range xsd:string .
+amc:implementedBy      a owl:DatatypeProperty ; rdfs:label "구현 함수"@ko ;
+    rdfs:domain amc:LookupTool ; rdfs:range xsd:string .
+
+### 조회 도구 — 경로가 빈 문자열이면 주문 자신이 대상
+
+amc:tool_order a amc:LookupTool ; rdfs:label "주문 조회"@ko ;
+    rdfs:comment "주문 수량·분할 출고 허용·배송처·납기"@ko ;
+    amc:aboutClass amc:Order ; amc:pathFromOrder "" ;
+    amc:provides amc:quantity, amc:splitAllowed, amc:shipsTo ;
+    amc:requiresPermission "VIEW" ; amc:implementedBy "get_order" .
+
+amc:tool_stock a amc:LookupTool ; rdfs:label "재고 조회"@ko ;
+    rdfs:comment "제품의 물리 재고·안전 재고·다른 주문 할당·품질 검사 결과"@ko ;
+    amc:aboutClass amc:Product ; amc:pathFromOrder "amc:forProduct" ;
+    amc:provides amc:onHand, amc:safetyStock, amc:allocatedTo, amc:qualityStatus ;
+    amc:requiresPermission "VIEW" ; amc:implementedBy "get_stock" .
+
+amc:tool_credit a amc:LookupTool ; rdfs:label "채권 조회"@ko ;
+    rdfs:comment "주문 고객의 연체일"@ko ;
+    amc:aboutClass amc:Customer ; amc:pathFromOrder "amc:orderedBy" ;
+    amc:provides amc:overdueDays ;
+    amc:requiresPermission "VIEW_CREDIT" ; amc:implementedBy "get_credit" .
+
+amc:tool_approval a amc:LookupTool ; rdfs:label "승인 조회"@ko ;
+    rdfs:comment "주문의 연체 예외 승인 상태"@ko ;
+    amc:aboutClass amc:Order ; amc:pathFromOrder "" ;
+    amc:provides amc:approvalStatus ;
+    amc:requiresPermission "VIEW" ; amc:implementedBy "get_approval" .
+
+amc:tool_contract a amc:LookupTool ; rdfs:label "계약 조회"@ko ;
+    rdfs:comment "주문 고객과 맺은 공급 계약의 유효기간"@ko ;
+    amc:aboutClass amc:Contract ; amc:pathFromOrder "amc:orderedBy/^amc:contractWith" ;
+    amc:provides amc:validFrom, amc:validTo ;
+    amc:requiresPermission "VIEW_CONTRACT" ; amc:implementedBy "get_contract" .
+
+amc:tool_equipment a amc:LookupTool ; rdfs:label "설비 조회"@ko ;
+    rdfs:comment "주문 제품을 생산할 수 있는 설비의 시간당 생산량·상태·사용 가능 시각"@ko ;
+    amc:aboutClass amc:Equipment ; amc:pathFromOrder "amc:forProduct/^amc:canProduce" ;
+    amc:provides amc:unitsPerHour, amc:equipmentStatus, amc:availableFrom ;
+    amc:requiresPermission "VIEW_PRODUCTION" ; amc:implementedBy "get_equipment" .
+
+### 정보 요구 — 질문 유형마다 판단에 필요한 속성
+
+amc:need_ship a amc:InformationNeed ; rdfs:label "출고 가능 여부"@ko ;
+    amc:needs amc:quantity, amc:splitAllowed, amc:onHand, amc:safetyStock, amc:allocatedTo,
+              amc:qualityStatus, amc:overdueDays, amc:approvalStatus .
+
+amc:need_production a amc:InformationNeed ; rdfs:label "추가 생산 완료 시점"@ko ;
+    amc:needs amc:quantity, amc:onHand, amc:safetyStock, amc:allocatedTo,
+              amc:unitsPerHour, amc:equipmentStatus, amc:availableFrom .
+
+amc:need_split a amc:InformationNeed ; rdfs:label "분할 납품 가능 여부"@ko ;
+    amc:needs amc:splitAllowed, amc:validFrom, amc:validTo .
+
+amc:need_overdue a amc:InformationNeed ; rdfs:label "연체로 인한 보류 여부"@ko ;
+    amc:needs amc:overdueDays, amc:approvalStatus .
+
+amc:need_site a amc:InformationNeed ; rdfs:label "배송처 확인"@ko ;
+    amc:needs amc:shipsTo .
