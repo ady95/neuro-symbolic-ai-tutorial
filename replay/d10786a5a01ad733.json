@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "당신은 탁상 로봇의 작업 계획기입니다.  "
+    },
+    {
+      "role": "user",
+      "content": "그래프 읽는 법 (닫힌 세계 가정)\n- 목록에 없는 관계는 성립하지 않습니다.\n- 'X on Y'가 하나도 없는 물체 Y는 위에 아무것도 없습니다.\n- 'gripper holds'가 없으면 손이 비어 있습니다.\n- 'X reachable'이 없으면 X에는 팔이 닿지 않습니다.\n- 'X fitsOn Y'는 Y 위에 X를 놓을 빈자리가 있다는 뜻이고, 없으면 빈자리가 없습니다.\n\n장면 그래프 (관계)\n- cup fitsOn shelf_high\n- cup fitsOn shelf_low\n- cup fitsOn table\n- cup on table\n- cup reachable\n- shelf_low reachable\n- table reachable\n\n행동\n- pick(물체): 사전조건 — 집을 수 있는 물체(컵·뚜껑), 위에 아무것도 없음, 팔이 닿음, 손이 비어 있음\n- place(물체, 받침면): 사전조건 — 그 물체를 쥐고 있음, 받침면에 팔이 닿음, 받침면에 놓을 빈자리가 있음\n목표: 컵(cup)을 선반(shelf_low 또는 shelf_high) 위에 올린다.\n가능하면 행동열을, 불가능하면 빈 목록과 이유를 JSON으로만 답하세요:\n{\"plan\": [[\"pick\", \"cup\"], [\"place\", \"cup\", \"shelf_low\"]], \"reason\": \"...\"}\n"
+    }
+  ],
+  "content": "{\"plan\":[[\"pick\",\"cup\"],[\"place\",\"cup\",\"shelf_low\"]],\"reason\":\"컵을 집을 수 있고 shelf_low에 팔이 닿으며 놓을 빈자리가 있습니다.\"}"
+}

@@ -1,0 +1,54 @@
+@prefix scn:  <https://example.org/scene#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 장면 그래프와 행동 정의 (34장) — 단순화한 탁상 로봇 시뮬레이션
+# 물체의 위치(기하)는 코드가 계산하고, 그 결과를 관계(on, holds, reachable, fitsOn)로 그래프에 올린다.
+# 행동의 사전조건과 기대 효과는 SPARQL ASK로 선언한다. ?o = 대상 물체, ?s = 놓을 곳.
+
+scn:PhysicalObject a owl:Class ; rdfs:label "물체"@ko .
+scn:Graspable a owl:Class ; rdfs:subClassOf scn:PhysicalObject ; rdfs:label "집을 수 있는 물체"@ko .
+scn:Cup  a owl:Class ; rdfs:subClassOf scn:Graspable ; rdfs:label "컵"@ko .
+scn:Lid  a owl:Class ; rdfs:subClassOf scn:Graspable ; rdfs:label "뚜껑"@ko .
+scn:Box  a owl:Class ; rdfs:subClassOf scn:PhysicalObject ; rdfs:label "상자(고정물)"@ko .
+scn:Surface a owl:Class ; rdfs:subClassOf scn:PhysicalObject ; rdfs:label "받침면"@ko .
+scn:Table a owl:Class ; rdfs:subClassOf scn:Surface ; rdfs:label "탁자"@ko .
+scn:Shelf a owl:Class ; rdfs:subClassOf scn:Surface ; rdfs:label "선반"@ko .
+scn:Floor a owl:Class ; rdfs:subClassOf scn:Surface ; rdfs:label "바닥"@ko .
+
+scn:on        a owl:ObjectProperty ; rdfs:label "위에 놓임"@ko .
+scn:holds     a owl:ObjectProperty ; rdfs:label "쥐고 있음"@ko ; rdfs:domain scn:Gripper .
+scn:fitsOn    a owl:ObjectProperty ; rdfs:label "놓을 자리가 있음"@ko .
+scn:reachable a owl:DatatypeProperty ; rdfs:label "팔이 닿음"@ko .
+
+scn:Action    a owl:Class ; rdfs:label "행동"@ko .
+scn:Condition a owl:Class ; rdfs:label "조건"@ko .
+scn:pre    a owl:ObjectProperty ; rdfs:label "사전조건"@ko .
+scn:effect a owl:ObjectProperty ; rdfs:label "기대 효과"@ko .
+scn:ask    a owl:DatatypeProperty ; rdfs:label "SPARQL ASK"@ko .
+
+scn:c_graspable a scn:Condition ; rdfs:label "집을 수 있는 물체"@ko ;
+    scn:ask "ASK { ?o a/rdfs:subClassOf* scn:Graspable }" .
+scn:c_clear a scn:Condition ; rdfs:label "위에 아무것도 없음"@ko ;
+    scn:ask "ASK { FILTER NOT EXISTS { ?x scn:on ?o } }" .
+scn:c_reachable a scn:Condition ; rdfs:label "물체에 팔이 닿음"@ko ;
+    scn:ask "ASK { ?o scn:reachable true }" .
+scn:c_hand_empty a scn:Condition ; rdfs:label "손이 비어 있음"@ko ;
+    scn:ask "ASK { FILTER NOT EXISTS { scn:gripper scn:holds ?any } }" .
+scn:c_holding a scn:Condition ; rdfs:label "대상 물체를 쥐고 있음"@ko ;
+    scn:ask "ASK { scn:gripper scn:holds ?o }" .
+scn:c_not_on a scn:Condition ; rdfs:label "어디에도 놓여 있지 않음"@ko ;
+    scn:ask "ASK { FILTER NOT EXISTS { ?o scn:on ?any } }" .
+scn:c_surface_reachable a scn:Condition ; rdfs:label "놓을 곳에 팔이 닿음"@ko ;
+    scn:ask "ASK { ?s scn:reachable true }" .
+scn:c_fits a scn:Condition ; rdfs:label "놓을 자리가 있음"@ko ;
+    scn:ask "ASK { ?o scn:fitsOn ?s }" .
+scn:c_on_target a scn:Condition ; rdfs:label "목표 위에 놓임"@ko ;
+    scn:ask "ASK { ?o scn:on ?s }" .
+
+scn:pick a scn:Action ; rdfs:label "집기"@ko ;
+    scn:pre scn:c_graspable , scn:c_clear , scn:c_reachable , scn:c_hand_empty ;
+    scn:effect scn:c_holding , scn:c_not_on .
+scn:place a scn:Action ; rdfs:label "놓기"@ko ;
+    scn:pre scn:c_holding , scn:c_surface_reachable , scn:c_fits ;
+    scn:effect scn:c_on_target , scn:c_hand_empty .
