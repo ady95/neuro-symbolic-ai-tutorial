@@ -1,0 +1,7 @@
+openai>=1.0
+python-dotenv
+rdflib>=7.6
+pyshacl>=0.40
+owlready2>=0.51
+pydantic>=2.14
+pytest
