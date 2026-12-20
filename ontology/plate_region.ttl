@@ -1,0 +1,6 @@
+@prefix plt:  <https://example.org/plate#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 33장 실습 2에서 추가하는 드문 형식 — 지역명이 붙은 사업용 번호판 (실습용 단순화)
+plt:FMT_REGION a plt:PlateFormat ; rdfs:label "지역명 사업용"@ko ; plt:rarity "드묾" ;
+    plt:slots ( plt:Region plt:Digit plt:Digit plt:Business plt:Digit plt:Digit plt:Digit plt:Digit ) .

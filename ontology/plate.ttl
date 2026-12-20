@@ -1,0 +1,30 @@
+@prefix plt:  <https://example.org/plate#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 번호판 형식 지식 (33장) — 실습용으로 단순화한 형식 목록이며 실제 규정 전체가 아니다.
+# 형식 = 자리(slot)의 순서. 자리마다 들어갈 수 있는 문자 집합(CharClass)을 지정한다.
+
+plt:PlateFormat a owl:Class ; rdfs:label "번호판 형식"@ko .
+plt:CharClass   a owl:Class ; rdfs:label "문자 집합"@ko .
+plt:slots   a owl:ObjectProperty ; rdfs:label "자리 순서"@ko ; rdfs:comment "CharClass의 rdf:List"@ko .
+plt:members a owl:DatatypeProperty ; rdfs:label "구성 문자"@ko ; rdfs:comment "공백으로 구분"@ko .
+plt:rarity  a owl:DatatypeProperty ; rdfs:label "출현 빈도"@ko .
+
+plt:Digit a plt:CharClass ; rdfs:label "숫자"@ko ; plt:members "0 1 2 3 4 5 6 7 8 9" .
+plt:Private a plt:CharClass ; rdfs:label "자가용 한글"@ko ;
+    plt:members "가 나 다 라 마 거 너 더 러 머 버 서 어 저 고 노 도 로 모 보 소 오 조 구 누 두 루 무 부 수 우 주" .
+plt:Business a plt:CharClass ; rdfs:label "사업용 한글"@ko ; plt:members "바 사 아 자" .
+plt:Delivery a plt:CharClass ; rdfs:label "택배 한글"@ko ; plt:members "배" .
+plt:Rental a plt:CharClass ; rdfs:label "렌터카 한글"@ko ; plt:members "하 허 호" .
+plt:AnyUse a plt:CharClass ; rdfs:label "용도 한글 전체"@ko ;
+    rdfs:comment "Private·Business·Delivery·Rental의 합집합"@ko ;
+    plt:members "가 나 다 라 마 거 너 더 러 머 버 서 어 저 고 노 도 로 모 보 소 오 조 구 누 두 루 무 부 수 우 주 바 사 아 자 배 하 허 호" .
+plt:Region a plt:CharClass ; rdfs:label "지역명"@ko ;
+    plt:members "서울 부산 대구 인천 광주 대전 울산 세종 경기 강원 충북 충남 전북 전남 경북 경남 제주" .
+
+plt:FMT_NEW a plt:PlateFormat ; rdfs:label "세 자리 숫자형"@ko ; plt:rarity "흔함" ;
+    plt:slots ( plt:Digit plt:Digit plt:Digit plt:AnyUse plt:Digit plt:Digit plt:Digit plt:Digit ) .
+plt:FMT_OLD a plt:PlateFormat ; rdfs:label "두 자리 숫자형"@ko ; plt:rarity "흔함" ;
+    plt:slots ( plt:Digit plt:Digit plt:AnyUse plt:Digit plt:Digit plt:Digit plt:Digit ) .
