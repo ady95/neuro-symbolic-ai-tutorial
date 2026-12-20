@@ -99,6 +99,26 @@ CREATE TABLE approval (                  -- 연체 예외 승인 기록
     status        TEXT NOT NULL,         -- 'APPROVED' | 'REJECTED' | 'REQUESTED'
     approver_role TEXT NOT NULL
 );
+CREATE TABLE work_calendar (            -- 자원별 근무 시간 (28장). 설비는 설비 ID, 그 밖은 부서 ID
+    calendar_id   TEXT PRIMARY KEY,
+    open_time     TEXT NOT NULL,         -- 'HH:MM'
+    close_time    TEXT NOT NULL
+);
+CREATE TABLE calendar_exception (       -- 특정 날짜의 근무 시간 변경 (점검·휴무)
+    calendar_id   TEXT NOT NULL,
+    date          TEXT NOT NULL,
+    open_time     TEXT,                  -- NULL이면 하루 종일 닫힘
+    close_time    TEXT
+);
+CREATE TABLE lead_time (                -- 공정 단계의 소요 시간 (28장)
+    step          TEXT NOT NULL,         -- 'INSPECTION' | 'SHIP_PREP' | 'TRANSPORT'
+    subject_id    TEXT NOT NULL,         -- 제품·부서·배송처 ID
+    hours         REAL NOT NULL
+);
+CREATE TABLE site_receiving (           -- 배송처 입고 마감 시각 (28장)
+    site_id       TEXT PRIMARY KEY REFERENCES site,
+    cutoff_time   TEXT NOT NULL
+);
 """
 
 ROWS = {
@@ -154,6 +174,18 @@ ROWS = {
         ("LOGISTICS", "VIEW_PRODUCTION"),
     ],
     "action_log": [],
+    "work_calendar": [
+        ("EQ-01", "08:00", "22:00"),        # 1라인 2교대
+        ("QC_LAB", "09:00", "18:00"),       # 품질 검사실
+        ("WAREHOUSE", "08:00", "20:00"),    # 출고 창고
+    ],
+    "calendar_exception": [],
+    "lead_time": [
+        ("INSPECTION", "P-01", 4),          # 추가 생산분 품질 검사
+        ("SHIP_PREP", "WAREHOUSE", 1),      # 출고 준비(포장·상차)
+        ("TRANSPORT", "S-01", 3),           # 평택공장까지 운송
+    ],
+    "site_receiving": [("S-01", "18:00")],  # 납기일 18시까지 입고
     "approval": [],   # 기준 사례: O-17에 대한 승인 기록 없음
 }
 

@@ -1,0 +1,48 @@
+@prefix amc:  <https://example.org/amc#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# 부족분 보충 공정 (28장)
+# 숫자(근무 시간·소요 시간)는 DB에 두고, 여기에는 '어떤 단계가 어떤 순서로 필요하며
+# 각 단계의 자원·소요 시간을 주문에서 어떻게 찾는가'만 기술한다.
+
+amc:ProcessStep a owl:Class ; rdfs:label "공정 단계"@ko .
+
+amc:nextStep         a owl:ObjectProperty ; rdfs:label "다음 단계"@ko ;
+    rdfs:domain amc:ProcessStep ; rdfs:range amc:ProcessStep .
+amc:stepOrder        a owl:DatatypeProperty ; rdfs:label "순서"@ko ; rdfs:range xsd:integer .
+amc:resourcePath     a owl:DatatypeProperty ; rdfs:label "주문에서 자원까지 경로"@ko ;
+    rdfs:comment "자원 후보를 찾는 SPARQL 속성 경로. 자원의 근무 시간은 자원 ID로 찾는다"@ko .
+amc:calendarId       a owl:DatatypeProperty ; rdfs:label "근무 시간 ID"@ko ;
+    rdfs:comment "고정 자원의 근무 시간. 비어 있으면 24시간"@ko .
+amc:durationRule     a owl:DatatypeProperty ; rdfs:label "소요 시간 규칙"@ko ;
+    rdfs:comment "RATE = 부족 수량 ÷ 자원의 시간당 생산량, LEAD_TIME = lead_time 표"@ko .
+amc:leadTimeKey      a owl:DatatypeProperty ; rdfs:label "소요 시간 키"@ko .
+amc:leadTimeSubject  a owl:DatatypeProperty ; rdfs:label "소요 시간 대상(고정)"@ko .
+amc:leadTimeSubjectPath a owl:DatatypeProperty ; rdfs:label "소요 시간 대상 경로"@ko .
+amc:onlyIfShortage   a owl:DatatypeProperty ; rdfs:label "부족할 때만"@ko ; rdfs:range xsd:boolean .
+amc:basis            a owl:DatatypeProperty ; rdfs:label "근거"@ko .
+
+amc:step_produce a amc:ProcessStep ; rdfs:label "추가 생산"@ko ; amc:stepOrder 1 ;
+    amc:resourcePath "amc:forProduct/^amc:canProduce" ;
+    amc:durationRule "RATE" ; amc:onlyIfShortage true ;
+    amc:nextStep amc:step_inspect .
+
+amc:step_inspect a amc:ProcessStep ; rdfs:label "추가 생산분 품질 검사"@ko ; amc:stepOrder 2 ;
+    amc:calendarId "QC_LAB" ;
+    amc:durationRule "LEAD_TIME" ; amc:leadTimeKey "INSPECTION" ;
+    amc:leadTimeSubjectPath "amc:forProduct" ; amc:onlyIfShortage true ;
+    amc:basis "출고업무매뉴얼: 추가 생산분은 별도 품질 검사를 마친 뒤 출고한다" ;
+    amc:nextStep amc:step_prep .
+
+amc:step_prep a amc:ProcessStep ; rdfs:label "출고 준비"@ko ; amc:stepOrder 3 ;
+    amc:calendarId "WAREHOUSE" ;
+    amc:durationRule "LEAD_TIME" ; amc:leadTimeKey "SHIP_PREP" ; amc:leadTimeSubject "WAREHOUSE" ;
+    amc:onlyIfShortage false ;
+    amc:nextStep amc:step_transport .
+
+amc:step_transport a amc:ProcessStep ; rdfs:label "운송"@ko ; amc:stepOrder 4 ;
+    amc:calendarId "" ;
+    amc:durationRule "LEAD_TIME" ; amc:leadTimeKey "TRANSPORT" ;
+    amc:leadTimeSubjectPath "amc:shipsTo" ; amc:onlyIfShortage false .
