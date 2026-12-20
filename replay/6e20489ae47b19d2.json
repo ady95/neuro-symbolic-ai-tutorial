@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "주문 처리 요청에서 다음 항목을 JSON으로 추출하세요.\n- customer: 주문한 고객 이름(원문 그대로)\n- ship_to: 배송처·사업장 이름(원문 그대로)\n- product: 제품 코드 또는 이름(원문 그대로)\n- quantity: 수량(정수, 모르면 null)\n- due: 납기 표현(원문 그대로, 모르면 null)\n- intent: \"조회\"(가능 여부·상태 확인), \"실행\"(승인 요청·출고 같은 처리), \"기타\"(주문 처리와 무관) 중 하나\n- ambiguous: 해석이 모호한 표현 목록(원문 그대로)\n추측으로 값을 채우지 말고, 원문에 없으면 null로 두세요. "
+    },
+    {
+      "role": "user",
+      "content": "주식회사 에이에서 주문한 제어 모듈 1,000개 출고 가능 여부 알려 주세요."
+    }
+  ],
+  "content": "{\n  \"customer\": \"주식회사 에이\",\n  \"ship_to\": null,\n  \"product\": \"제어 모듈\",\n  \"quantity\": 1000,\n  \"due\": null,\n  \"intent\": \"조회\",\n  \"ambiguous\": []\n}"
+}

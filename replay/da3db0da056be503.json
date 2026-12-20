@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "출고 판정 규칙 (shipment-policy/2026-12-01)\nR1-재고: 가용 = 물리 재고 - 다른 주문 할당 - 안전 재고. 가용 < 주문 수량이면 보류(HOLD).\nR2-연체: 연체 기록이 없으면 연체 여부 미확인으로 보류. 연체 90일 미만이면 통과.\n  90일 이상이면: 예외 승인 완료 → 통과, 승인 거절 → 거절(REJECT), VIP가 아니면 → 거절,\n  VIP이고 승인 기록 없음·요청 대기 → 보류.\nR3-품질: 합격 → 통과, 불합격 → 거절, 미확인 → 보류.\n종합: 하나라도 거절이면 REJECT, 아니고 하나라도 보류면 HOLD, 모두 통과면 ALLOW.\nJSON으로만 답하세요: {\"verdict\": \"ALLOW|HOLD|REJECT\", \"reason\": \"한 줄\"}"
+    },
+    {
+      "role": "user",
+      "content": "주문 사실: {\"order_id\": \"O-17\", \"customer_id\": \"C-001\", \"customer_name\": \"A기업\", \"customer_grade\": \"VIP\", \"product_id\": \"P-01\", \"quantity\": 900, \"split_allowed\": false, \"on_hand\": 1500, \"allocated_to_others\": 300, \"safety_stock\": 300, \"stock_quality\": \"PASSED\", \"overdue_days\": 120, \"approval\": \"APPROVED\", \"checked_at\": \"2026-12-20T09:00:00\"}"
+    }
+  ],
+  "content": "{\"verdict\":\"ALLOW\",\"reason\":\"가용 재고 900개로 주문 수량을 충족하고, 120일 연체에 대한 예외 승인이 완료됐으며 품질 검사에 합격했습니다.\"}"
+}

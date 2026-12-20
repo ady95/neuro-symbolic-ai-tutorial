@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "아래 처리 결과(JSON)만 근거로 요청자에게 4줄 이내로 설명하세요.\n실행한 행동이 있으면 먼저 밝히고, 판정과 남은 조치를 설명하세요.\n판정을 바꾸거나 새 사실·숫자를 추가하지 마세요."
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"order_id\": \"O-17\",\n  \"verdict\": \"HOLD\",\n  \"policy_version\": \"shipment-policy/2026-12-01\",\n  \"findings\": [\n    {\n      \"rule\": \"R1-재고\",\n      \"verdict\": \"ALLOW\",\n      \"reason\": \"가용 1000개 ≥ 주문 1000개\"\n    },\n    {\n      \"rule\": \"R2-연체\",\n      \"verdict\": \"ALLOW\",\n      \"reason\": \"연체 120일 ≥ 90일, 예외 승인 완료\"\n    },\n    {\n      \"rule\": \"R3-품질\",\n      \"verdict\": \"HOLD\",\n      \"reason\": \"출고 대상 재고 품질 검사 결과 미확인\"\n    }\n  ],\n  \"next_actions\": [\n    \"품질 검사 결과 조회\"\n  ],\n  \"executed\": []\n}"
+    }
+  ],
+  "content": "실행한 조치는 없습니다.\n주문 O-17은 출고 대상 재고의 품질 검사 결과가 확인되지 않아 HOLD 판정입니다.\n재고와 연체 항목은 ALLOW이며, 남은 조치는 품질 검사 결과 조회입니다."
+}
