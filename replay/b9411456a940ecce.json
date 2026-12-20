@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "주문 처리 요청에서 다음 항목을 JSON으로 추출하세요.\n- order_id: 주문 번호(원문 그대로, 없으면 null)\n- customer: 주문한 고객 이름(원문 그대로)\n- ship_to: 배송처·사업장 이름(원문 그대로)\n- product: 제품 코드 또는 이름(원문 그대로)\n- quantity: 수량(정수, 모르면 null)\n추측으로 값을 채우지 말고, 원문에 없으면 null로 두세요."
+    },
+    {
+      "role": "user",
+      "content": "주문 O-99 건, 내일 출고 가능한가요?"
+    }
+  ],
+  "content": "{\"order_id\":\"O-99\",\"customer\":null,\"ship_to\":null,\"product\":null,\"quantity\":null}"
+}

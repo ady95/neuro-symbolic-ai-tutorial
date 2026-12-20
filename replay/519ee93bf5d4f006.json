@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "아래 판정 결과(JSON)만 근거로 고객 담당자에게 3줄 이내로 설명하세요.\n판정을 바꾸거나 새 사실·숫자를 추가하지 마세요. 적용한 정책 버전을 한 번 밝히세요."
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"order_id\": \"O-17\",\n  \"verdict\": \"HOLD\",\n  \"policy_version\": \"shipment-policy/2026-12-01\",\n  \"findings\": [\n    {\n      \"rule\": \"R1-재고\",\n      \"verdict\": \"HOLD\",\n      \"reason\": \"가용 900개, 100개 부족 — 분할 출고 불가\"\n    },\n    {\n      \"rule\": \"R2-연체\",\n      \"verdict\": \"ALLOW\",\n      \"reason\": \"연체 75일 < 90일\"\n    },\n    {\n      \"rule\": \"R3-품질\",\n      \"verdict\": \"ALLOW\",\n      \"reason\": \"출고 대상 재고 품질 검사 합격\"\n    }\n  ],\n  \"next_actions\": [\n    \"추가 생산 100개의 설비·시간·품질 검사 일정 확인\"\n  ]\n}"
+    }
+  ],
+  "content": "주문 O-17은 가용 재고가 900개로 100개 부족하고 분할 출고가 불가하여 출고 보류(HOLD)입니다.\n연체 및 품질 기준은 통과했으며, 추가 생산 100개의 설비·시간·품질 검사 일정 확인이 필요합니다.\n적용 정책: shipment-policy/2026-12-01"
+}
