@@ -1,6 +1,7 @@
 """20장 실습: LLM이 만든 지식 후보를 4단계로 검증하고, 승인된 변경만 반영한다.
 
     python ch20/governance.py      # 논리 일관성 단계는 Java 런타임 필요 (HermiT)
+                                   # Java가 없으면 그 단계는 SKIP, 제안은 INCOMPLETE로 반영되지 않는다
 
 단계: 1 원문 대조 → 2 데이터 제약(SHACL) → 3 논리 일관성(OWL) → 4 업무 반례(정책 회귀)
 결과: ch20/out/report.md, amc_v0.3.ttl, amc_shapes_v0.3.ttl, change_log.jsonl
@@ -160,8 +161,11 @@ def run_pipeline(con) -> list[dict]:
             status, detail = fn(p, con)
             row["stages"].append((name, status, detail))
         fails = [s for s in row["stages"] if s[1] == "FAIL"]
+        skips = [s for s in row["stages"] if s[1] == "SKIP"]
         holds = [s for s in row["stages"] if s[1] == "HOLD"]
-        row["verdict"] = "REJECT" if fails else "NEEDS_DECISION" if holds else "READY"
+        # 필수 검사를 건너뛴 제안은 통과로 보지 않는다 — 검사를 못 했다 ≠ 문제가 없다
+        row["verdict"] = ("REJECT" if fails else "INCOMPLETE" if skips
+                          else "NEEDS_DECISION" if holds else "READY")
         results.append(row)
     return results
 
