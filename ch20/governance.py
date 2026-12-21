@@ -198,7 +198,7 @@ def apply_approved(results) -> list[dict]:
                     "source": p.get("source"), "quote": p.get("quote")})
     g.serialize(OUT / "amc_v0.3.ttl", format="turtle")
     sg.serialize(OUT / "amc_shapes_v0.3.ttl", format="turtle")
-    with open(OUT / "change_log.jsonl", "w", encoding="utf-8") as fh:
+    with open(OUT / "change_log.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for e in log:
             fh.write(json.dumps(e, ensure_ascii=False) + "\n")
     return log
