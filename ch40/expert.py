@@ -130,7 +130,7 @@ def part3(base, sets):
         f"- 결정표 {len(rows)}행, 불변 조건 {len(INVARIANTS) + 2}개 (위반 {sum(len(v) for v in check(rows).values())}건)",
         "",
         "## 통합 — LLM과 기호 시스템을 연결한다",
-        f"- LLM을 호출하는 실습 {len(llm)}개 장: {', '.join(llm)}",
+        f"- LLM을 직접 호출하는 실습 {len(llm)}개 장: {', '.join(llm)}",
         f"- 재생 기록 {len(list((ROOT / 'replay').glob('*.json')))}개 — LLM 없이 같은 결과를 재현",
         "",
         "## 검증 — 반례로 확인한다",
