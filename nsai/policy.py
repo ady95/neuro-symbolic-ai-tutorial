@@ -70,15 +70,15 @@ def check_stock(f: OrderFacts) -> Finding:
     return Finding("R1-재고", Verdict.HOLD, reason, {**facts, "shortage": short})
 
 
-def check_overdue(f: OrderFacts) -> Finding:
+def check_overdue(f: OrderFacts, limit: int = OVERDUE_LIMIT_DAYS) -> Finding:
     facts = {"overdue_days": f.overdue_days, "grade": f.customer_grade,
              "approval": f.approval.value}
     if f.overdue_days is None:   # 기록이 없다 ≠ 연체가 없다 (14장)
         return Finding("R2-연체", Verdict.HOLD, "연체 정보 없음 — 연체 여부 미확인", facts)
-    if f.overdue_days < OVERDUE_LIMIT_DAYS:
+    if f.overdue_days < limit:
         return Finding("R2-연체", Verdict.ALLOW,
-                       f"연체 {f.overdue_days}일 < {OVERDUE_LIMIT_DAYS}일", facts)
-    head = f"연체 {f.overdue_days}일 ≥ {OVERDUE_LIMIT_DAYS}일"
+                       f"연체 {f.overdue_days}일 < {limit}일", facts)
+    head = f"연체 {f.overdue_days}일 ≥ {limit}일"
     if f.approval is ApprovalState.APPROVED:
         return Finding("R2-연체", Verdict.ALLOW, f"{head}, 예외 승인 완료", facts)
     if f.approval is ApprovalState.REJECTED:
@@ -126,8 +126,9 @@ def next_actions_for(f: OrderFacts, findings: list[Finding]) -> list[str]:
     return acts
 
 
-def decide(f: OrderFacts) -> Decision:
-    findings = [check_stock(f), check_overdue(f), check_quality(f)]
+def decide(f: OrderFacts, limit: int = OVERDUE_LIMIT_DAYS, version: str = POLICY_VERSION) -> Decision:
+    """limit·version: 다른 정책 버전으로 판정할 때 쓴다 (38장). 기본값은 현행 정책."""
+    findings = [check_stock(f), check_overdue(f, limit), check_quality(f)]
     verdicts = {x.verdict for x in findings}
     if Verdict.REJECT in verdicts:
         verdict = Verdict.REJECT
@@ -136,4 +137,4 @@ def decide(f: OrderFacts) -> Decision:
     else:
         verdict = Verdict.ALLOW
     actions = [] if verdict is Verdict.REJECT else next_actions_for(f, findings)
-    return Decision(f.order_id, verdict, findings, actions)
+    return Decision(f.order_id, verdict, findings, actions, version)

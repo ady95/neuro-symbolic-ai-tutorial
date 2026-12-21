@@ -1,0 +1,37 @@
+@prefix pol:  <https://example.org/policy#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# 출고 정책 버전 레지스트리 (38장)
+# 정책 값은 공리가 아니다(9장). 시행일·근거 문서·상태를 가진 버전으로 기록하고,
+# 판정은 "그 주문에 적용되는 버전"을 골라서 한다.
+
+pol:PolicyVersion a owl:Class ; rdfs:label "출고 정책 버전"@ko .
+
+pol:versionId      a owl:DatatypeProperty ; rdfs:label "버전 ID"@ko .
+pol:validFrom      a owl:DatatypeProperty ; rdfs:label "시행일"@ko ; rdfs:range xsd:date .
+pol:overdueLimit   a owl:DatatypeProperty ; rdfs:label "연체 기준(일)"@ko ; rdfs:range xsd:integer .
+pol:source         a owl:DatatypeProperty ; rdfs:label "근거 문서"@ko .
+pol:status         a owl:DatatypeProperty ; rdfs:label "상태"@ko ; rdfs:comment "ACTIVE | PROPOSED"@ko .
+pol:dateBasis      a owl:DatatypeProperty ; rdfs:label "적용 기준일"@ko ;
+    rdfs:comment "DECISION_DATE: 판정일에 시행 중인 버전 / RECEIVED_DATE: 시행 전에 접수된 주문은 종전 버전(경과조치)"@ko .
+pol:owner          a owl:DatatypeProperty ; rdfs:label "책임 부서"@ko .
+
+pol:SP-2025-06-01 a pol:PolicyVersion ;
+    pol:versionId "shipment-policy/2025-06-01" ;
+    pol:validFrom "2025-06-01"^^xsd:date ;
+    pol:overdueLimit 60 ;
+    pol:source "FIN-REG-007 제4판" ;
+    pol:status "ACTIVE" ;
+    pol:dateBasis "DECISION_DATE" ;
+    pol:owner "여신관리팀" .
+
+pol:SP-2026-12-01 a pol:PolicyVersion ;
+    pol:versionId "shipment-policy/2026-12-01" ;
+    pol:validFrom "2026-12-01"^^xsd:date ;
+    pol:overdueLimit 90 ;
+    pol:source "FIN-REG-007 제5판" ;
+    pol:status "ACTIVE" ;
+    pol:dateBasis "DECISION_DATE" ;
+    pol:owner "여신관리팀" .
