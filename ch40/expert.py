@@ -117,7 +117,7 @@ def part3(base, sets):
     llm = llm_chapters()
     rows = expand(base)
     lines = [
-        "# 뉴로심볼릭 AI 포트폴리오 — 출고 판정 시스템",
+        "# 뉴로-심볼릭 AI 포트폴리오 — 출고 판정 시스템",
         "",
         "## 추상화 — 업무를 개념과 관계로 나눈다",
     ]
